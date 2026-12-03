@@ -1,0 +1,87 @@
+table Construtores
+	lineageTag: 14b59a7f-e7c2-4543-b428-3bc116ab7a16
+
+	measure 'Posição no Mapa de Calor' =
+			
+			VAR Posicao = [Posição Final dos Construtores]
+			VAR TemClassificacaoNoPeriodo =
+			    MAXX(
+			        ALLSELECTED(Temporadas[Ano]),
+			        [Posição Final dos Construtores]
+			    ) >= 1
+			RETURN
+			    IF(
+			        ISINSCOPE(Construtores[Nome do Construtor])
+			            && ISINSCOPE(Temporadas[Ano])
+			            && TemClassificacaoNoPeriodo,
+			        IF(ISBLANK(Posicao), "—", FORMAT(Posicao, "0"))
+			    )
+		lineageTag: 1d44c814-efa2-4101-8a00-fe7daab6b61e
+
+	measure 'Pontos dos Construtores por Etapa' =
+			
+			IF(
+			    HASONEVALUE(Temporadas[Ano]) &&
+			    HASONEVALUE(Corridas[CorridaID]),
+			    SELECTEDVALUE('Classificação_Construtores'[Pontos])
+			)
+		lineageTag: 5936fa8c-ace5-44d8-bed5-fc8c726e27ef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ConstrutorID
+		dataType: int64
+		formatString: 0
+		lineageTag: d568391d-61aa-494b-9c31-4a741b9d0faa
+		summarizeBy: none
+		sourceColumn: ConstrutorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConstrutorREF
+		dataType: string
+		lineageTag: 00b71888-024a-4137-9c91-85a701782436
+		summarizeBy: none
+		sourceColumn: ConstrutorREF
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Construtor'
+		dataType: string
+		lineageTag: d3cd09b6-f5ea-4bcd-bb1e-3be73536cd47
+		summarizeBy: none
+		sourceColumn: Nome do Construtor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nacionalidade
+		dataType: string
+		lineageTag: b34de4b5-5eaf-4467-ba54-aa93b467a1a3
+		summarizeBy: none
+		sourceColumn: Nacionalidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column URL
+		dataType: string
+		lineageTag: 1c087baa-8c92-4cf7-935b-cdaf7c6bafc7
+		summarizeBy: none
+		sourceColumn: URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Construtores = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\leona\OneDrive\Área de Trabalho\Datasets Kaggle\Dataset F1\constructors.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"constructorId", Int64.Type}, {"constructorRef", type text}, {"name", type text}, {"nationality", type text}, {"url", type text}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"constructorId", "ConstrutorID"}, {"constructorRef", "ConstrutorREF"}, {"name", "Nome do Construtor"}, {"nationality", "Nacionalidade"}, {"url", "URL"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

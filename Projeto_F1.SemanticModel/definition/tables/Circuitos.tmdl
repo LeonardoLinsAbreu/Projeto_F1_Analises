@@ -1,0 +1,102 @@
+table Circuitos
+	lineageTag: d8a80eef-ca9b-4d94-8ddb-79b41afa22e2
+
+	column CircuitoID
+		dataType: int64
+		formatString: 0
+		lineageTag: d7fd041d-805e-46f1-a65a-7d63f6e38ad5
+		summarizeBy: none
+		sourceColumn: CircuitoID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CircuitoREF
+		dataType: string
+		lineageTag: c39b6dce-28f7-47c3-b79a-6b5e0612f9d2
+		summarizeBy: none
+		sourceColumn: CircuitoREF
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Circuito'
+		dataType: string
+		lineageTag: 63edc7c0-ffde-4353-a9a3-15af0f0ff4f9
+		summarizeBy: none
+		sourceColumn: Nome do Circuito
+
+		annotation SummarizationSetBy = Automatic
+
+	column Localização
+		dataType: string
+		lineageTag: 5a13ad34-121f-4140-a452-938cf5a135e7
+		summarizeBy: none
+		sourceColumn: Localização
+
+		annotation SummarizationSetBy = Automatic
+
+	column País
+		dataType: string
+		lineageTag: a9c154fe-0b23-40bf-9e28-f84815932a20
+		summarizeBy: none
+		sourceColumn: País
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Latitude do Circuito'
+		dataType: double
+		formatString: 0
+		lineageTag: 2e671c28-df80-439f-8e7d-3b61be135991
+		summarizeBy: none
+		sourceColumn: Latitude do Circuito
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Longitude do Circuito'
+		dataType: double
+		formatString: 0
+		lineageTag: 95f66f82-24d5-4862-83a4-46b70a52cffa
+		summarizeBy: none
+		sourceColumn: Longitude do Circuito
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Altitude do Circuito'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a494fea-b0af-475c-a9b0-5fc782617ab4
+		summarizeBy: none
+		sourceColumn: Altitude do Circuito
+
+		annotation SummarizationSetBy = Automatic
+
+	column URL
+		dataType: string
+		lineageTag: 11790efd-d1c6-4929-a8a1-359f15f09496
+		summarizeBy: none
+		sourceColumn: URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Circuitos = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\leona\OneDrive\Área de Trabalho\Datasets Kaggle\Dataset F1\circuits.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Cabeçalhos Promovidos",{{"circuitId", "CircuitoID"}, {"circuitRef", "Referência Circuito"}, {"name", "Nome do Circuito"}, {"location", "Localização"}, {"country", "País"}, {"lat", "Latitude do Circuito"}, {"lng", "Longetude do Circuito"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"CircuitoID", Int64.Type}}),
+				    #"Tipo Alterado com Localidade" = Table.TransformColumnTypes(#"Tipo Alterado", {{"Latitude do Circuito", type number}}, "en-US"),
+				    #"Tipo Alterado com Localidade1" = Table.TransformColumnTypes(#"Tipo Alterado com Localidade", {{"Longetude do Circuito", type number}}, "en-US"),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Tipo Alterado com Localidade1",{{"alt", Int64.Type}}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Tipo Alterado1",{{"Longetude do Circuito", "Longitude do Circuito"}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colunas Renomeadas1","USA","United States",Replacer.ReplaceValue,{"País"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","UK","United Kingdom",Replacer.ReplaceValue,{"País"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1","UAE","United Arab Emirates",Replacer.ReplaceValue,{"País"}),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Valor Substituído2",{{"Referência Circuito", "CircuitoREF"}, {"url", "URL"}, {"alt", "Altitude do Circuito"}})
+				in
+				    #"Colunas Renomeadas2"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

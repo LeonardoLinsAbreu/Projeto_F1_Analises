@@ -1,0 +1,308 @@
+table Corridas
+	lineageTag: da56a4c4-9838-458b-b463-1fc32df26686
+
+	measure 'Vencedores do Fim de Semana' =
+			
+			VAR CorridaAtual =
+			    SELECTEDVALUE(Corridas[CorridaID])
+			VAR VencedorGP =
+			    CALCULATE(
+			        CONCATENATEX(
+			            Resultados,
+			            RELATED(Pilotos[Nome do Piloto])
+			                & " — "
+			                & RELATED(Construtores[Nome do Construtor]),
+			            " / ",
+			            Resultados[PilotoID], ASC
+			        ),
+			        REMOVEFILTERS(Resultados),
+			        Resultados[CorridaID] = CorridaAtual,
+			        Resultados[Posição] = 1
+			    )
+			VAR VencedorSprint =
+			    CALCULATE(
+			        CONCATENATEX(
+			            Resultados_Sprint,
+			            RELATED(Pilotos[Nome do Piloto])
+			                & " — "
+			                & RELATED(Construtores[Nome do Construtor]),
+			            " / ",
+			            Resultados_Sprint[PilotoID], ASC
+			        ),
+			        REMOVEFILTERS(Resultados_Sprint),
+			        Resultados_Sprint[CorridaID] = CorridaAtual,
+			        Resultados_Sprint[Posição] = 1
+			    )
+			RETURN
+			    IF(
+			        HASONEVALUE(Temporadas[Ano])
+			            && NOT ISBLANK(CorridaAtual),
+			        "GP: "
+			            & IF(
+			                LEN(VencedorGP) > 0,
+			                VencedorGP,
+			                "Sem resultado registrado"
+			            )
+			            & UNICHAR(10)
+			            & "Sprint: "
+			            & IF(
+			                LEN(VencedorSprint) > 0,
+			                VencedorSprint,
+			                "Sem sprint registrada neste GP"
+			            ),
+			        "Selecione um ano e um GP."
+			    )
+		lineageTag: d0af0805-07f3-4f7c-8603-9e3651930710
+
+	column CorridaID
+		dataType: int64
+		formatString: 0
+		lineageTag: b285cb7c-8b97-4e0b-9a03-7405e2367d0f
+		summarizeBy: none
+		sourceColumn: CorridaID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano da Corrida'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b9a7e61-9e28-4764-9630-dfe8e6d21326
+		summarizeBy: none
+		sourceColumn: Ano da Corrida
+
+		annotation SummarizationSetBy = Automatic
+
+	column Etapa
+		dataType: int64
+		formatString: 0
+		lineageTag: 3041ccad-908a-4f01-bbd5-b5fd304cd389
+		summarizeBy: sum
+		sourceColumn: Etapa
+
+		annotation SummarizationSetBy = Automatic
+
+	column CircuitoID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ee2f64b-fa3d-4952-883d-73fc0f2f0e36
+		summarizeBy: none
+		sourceColumn: CircuitoID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome da Corrida'
+		dataType: string
+		lineageTag: 88d53673-ec6d-4651-88cc-446c576d1c04
+		summarizeBy: none
+		sourceColumn: Nome da Corrida
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data da Corrida'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9130c1fa-c3c8-472b-9672-eb9698f21ad5
+		summarizeBy: none
+		sourceColumn: Data da Corrida
+
+		variation Variação
+			isDefault
+			relationship: bf56acf3-b1b4-486a-9563-5739a5be56f1
+			defaultHierarchy: LocalDateTable_02e9a28c-ecd9-4dcd-9a77-b4e19aa61f8c.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Hora da Corrida'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: cb477f40-903e-4bf0-a14a-64dd5739fc24
+		summarizeBy: none
+		sourceColumn: Hora da Corrida
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column URL
+		dataType: string
+		lineageTag: 51067f3c-994a-4450-a44d-2e6f08c9891b
+		summarizeBy: none
+		sourceColumn: URL
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Treino_Livre_1
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 38216cf0-eca6-4d3a-ad03-1dfa7f90dad9
+		summarizeBy: none
+		sourceColumn: Data_Treino_Livre_1
+
+		variation Variação
+			isDefault
+			relationship: 64c5034f-67d0-4be2-9189-0949b675be59
+			defaultHierarchy: LocalDateTable_77d38052-64d4-454f-9085-39954a63568e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hora_Treino_Livre_1
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: e77fd763-a85a-478b-9e04-e86bb2ceb309
+		summarizeBy: none
+		sourceColumn: Hora_Treino_Livre_1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Data_Treino_Livre_2
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0208c897-5043-4fac-b596-dbc3791763ed
+		summarizeBy: none
+		sourceColumn: Data_Treino_Livre_2
+
+		variation Variação
+			isDefault
+			relationship: 42034acf-9823-47df-af02-e9c2877abef6
+			defaultHierarchy: LocalDateTable_b3480d27-32a9-489d-98f0-4387a52b8093.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hora_Treino_Livre_2
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: a185d20a-6371-4f33-8dd2-9dc6e4ff4c77
+		summarizeBy: none
+		sourceColumn: Hora_Treino_Livre_2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Data_Treino_Livre_3
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 28513208-aa30-4607-b265-6bc18128113b
+		summarizeBy: none
+		sourceColumn: Data_Treino_Livre_3
+
+		variation Variação
+			isDefault
+			relationship: da38bfaa-94ee-4e3c-b3b8-42812ed6f5a0
+			defaultHierarchy: LocalDateTable_3022b77a-b34e-42ca-9843-5c42bd27da36.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hora_Treino_Livre_3
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 36560277-6d38-4504-8530-79849471246c
+		summarizeBy: none
+		sourceColumn: Hora_Treino_Livre_3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'Data da Classificação'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0e77759a-ce3f-46ff-8077-47d5f2384892
+		summarizeBy: none
+		sourceColumn: Data da Classificação
+
+		variation Variação
+			isDefault
+			relationship: a35f8d5e-344a-4465-8853-d295426d19bd
+			defaultHierarchy: LocalDateTable_c42083b5-ba1c-4a74-ab5e-a76c7775a83b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Hora da Classificação'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: fd004614-944c-4412-a6a6-7a5201922a36
+		summarizeBy: none
+		sourceColumn: Hora da Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'Data da Sprint'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 690ea0d9-bcaf-4a38-be86-9fd4f01abe20
+		summarizeBy: none
+		sourceColumn: Data da Sprint
+
+		variation Variação
+			isDefault
+			relationship: 598f3f39-62e8-49e1-addc-254a486121b5
+			defaultHierarchy: LocalDateTable_0849a7f4-0353-490f-a278-e30d4066075e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Hora da Sprint'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: b520d70c-ceeb-4d04-bea3-fbd5c1129dec
+		summarizeBy: none
+		sourceColumn: Hora da Sprint
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'Nome Corrigido'
+		dataType: string
+		lineageTag: 764288b3-e616-4b04-8037-802f68058a56
+		summarizeBy: none
+		sourceColumn: Nome Corrigido
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Corridas = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\leona\OneDrive\Área de Trabalho\Datasets Kaggle\Dataset F1\races.csv"),[Delimiter=",", Columns=18, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"raceId", Int64.Type}, {"year", Int64.Type}, {"round", Int64.Type}, {"circuitId", Int64.Type}, {"name", type text}, {"date", type date}, {"time", type text}, {"url", type text}, {"fp1_date", type text}, {"fp1_time", type text}, {"fp2_date", type text}, {"fp2_time", type text}, {"fp3_date", type text}, {"fp3_time", type text}, {"quali_date", type text}, {"quali_time", type text}, {"sprint_date", type text}, {"sprint_time", type text}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"raceId", "CorridaID"}, {"year", "Ano da Corrida"}, {"round", "Etapa"}, {"circuitId", "CircuitoID"}, {"name", "Nome da Corrida"}, {"date", "Data da Corrida"}, {"time", "Hora da Corrida"}}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Colunas Renomeadas",{"CorridaID", "Ano da Corrida", "Etapa", "CircuitoID", "Nome da Corrida", "Data da Corrida", "Hora da Corrida", "fp1_date", "fp1_time", "fp2_date", "fp2_time", "fp3_date", "fp3_time", "quali_date", "quali_time", "sprint_date", "sprint_time", "url"}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colunas Reordenadas","\N",null,Replacer.ReplaceValue,{"Hora da Corrida", "fp1_date", "fp1_time", "fp2_date", "fp2_time", "fp3_date", "fp3_time", "quali_date", "quali_time", "sprint_date", "sprint_time"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Valor Substituído",{{"Hora da Corrida", type time}, {"fp1_date", type date}, {"fp1_time", type time}, {"fp2_date", type date}, {"fp2_time", type time}, {"fp3_date", type date}, {"fp3_time", type time}, {"quali_date", type date}, {"quali_time", type time}, {"sprint_date", type date}, {"sprint_time", type time}}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Tipo Alterado1",{{"fp1_date", "Data_Treino_Livre_1"}, {"fp1_time", "Hora_Treino_Livre_1"}, {"fp2_date", "Data_Treino_Livre_2"}, {"fp2_time", "Hora_Treino_Livre_2"}, {"fp3_date", "Data_Treino_Livre_3"}, {"fp3_time", "Hora_Treino_Livre_3"}, {"quali_date", "Data da Classificação"}, {"quali_time", "Hora da Classificação"}, {"sprint_date", "Data da Sprint"}, {"sprint_time", "Hora da Sprint"}, {"url", "URL"}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Colunas Renomeadas1", "Nome Corrigido", each if [Ano da Corrida] >= 2021
+				    and [Nome da Corrida] = "Brazilian Grand Prix"
+				then "São Paulo Grand Prix"
+				else [Nome da Corrida]),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"Nome Corrigido", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado2",{"Nome Corrigido"}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Colunas Removidas", "Nome Corrigido", each if [Ano da Corrida] >= 2021
+				    and [Nome da Corrida] = "SÃ£o Paulo Grand Prix"
+				then "São Paulo Grand Prix"
+				else [Nome da Corrida]),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Personalização Adicionada1",{{"Nome Corrigido", type text}})
+				in
+				    #"Tipo Alterado3"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

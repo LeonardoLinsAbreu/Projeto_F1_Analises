@@ -1,0 +1,35 @@
+table Status
+	lineageTag: fde5f4be-dd2a-4658-a915-4388b130d336
+
+	column StatusID
+		dataType: int64
+		formatString: 0
+		lineageTag: b0f51550-b929-49d5-968c-32851b882ab6
+		summarizeBy: none
+		sourceColumn: StatusID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 2e7d7f9d-5ec4-491f-92b5-e8970b4fb0bb
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Status = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\leona\OneDrive\Área de Trabalho\Datasets Kaggle\Dataset F1\status.csv"),[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"statusId", Int64.Type}, {"status", type text}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"statusId", "StatusID"}, {"status", "Status"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

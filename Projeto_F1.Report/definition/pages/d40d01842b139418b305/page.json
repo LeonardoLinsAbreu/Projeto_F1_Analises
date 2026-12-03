@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "d40d01842b139418b305",
+  "displayName": "Tempos de Volta",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Painel de tempos de volta-5.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "Painel_de_tempos_de_volta-59311971207074442.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fill'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "215955cf24213205eb56",
+      "target": "1659182e2137a0851771",
+      "type": "NoFilter"
+    },
+    {
+      "source": "215955cf24213205eb56",
+      "target": "743866e8b1663c8611cf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "215955cf24213205eb56",
+      "target": "9ef7ee2f1aee46ded996",
+      "type": "DataFilter"
+    },
+    {
+      "source": "215955cf24213205eb56",
+      "target": "1622a046f7f8075b4aac",
+      "type": "NoFilter"
+    },
+    {
+      "source": "215955cf24213205eb56",
+      "target": "a8335b704306f30e371a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a8335b704306f30e371a",
+      "target": "9ef7ee2f1aee46ded996",
+      "type": "DataFilter"
+    },
+    {
+      "source": "a8335b704306f30e371a",
+      "target": "1622a046f7f8075b4aac",
+      "type": "DataFilter"
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+table Classificação
+	lineageTag: ef6e89ba-c62a-4954-a572-fdec15853a4b
+
+	measure 'Última Corrida da Temporada' =
+			
+			VAR AnoSelecionado =
+			    SELECTEDVALUE(Temporadas[Ano])
+			VAR CorridaFinal =
+			    TOPN(
+			        1,
+			        FILTER(
+			            ALL(Corridas),
+			            Corridas[Ano da Corrida] = AnoSelecionado
+			        ),
+			        Corridas[Data da Corrida], DESC,
+			        Corridas[CorridaID], DESC
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(AnoSelecionado),
+			        MAXX(CorridaFinal, Corridas[CorridaID])
+			    )
+		formatString: 0
+		lineageTag: 57cea197-169d-4603-8f0f-9edc51299b04
+
+	measure 'Campeão de Pilotos' =
+			
+			VAR CorridaFinal =
+			    [Última Corrida da Temporada]
+			VAR IdCampeao =
+			    CALCULATE(
+			        SELECTEDVALUE('Classificação_Pilotos'[PilotoID]),
+			        REMOVEFILTERS('Classificação_Pilotos'),
+			        'Classificação_Pilotos'[CorridaID] = CorridaFinal,
+			        'Classificação_Pilotos'[Posição] = 1
+			    )
+			RETURN
+			    IF(
+			        ISBLANK(CorridaFinal),
+			        "Selecione uma temporada",
+			        COALESCE(
+			            LOOKUPVALUE(
+			                Pilotos[Nome do Piloto],
+			                Pilotos[PilotoID], IdCampeao
+			            ),
+			            "Sem classificação disponível"
+			        )
+			    )
+		lineageTag: e409824d-b495-477c-8a12-56a205899297
+
+	measure 'Campeão de Construtores' =
+			
+			VAR CorridaFinal =
+			    [Última Corrida da Temporada]
+			VAR IdCampeao =
+			    CALCULATE(
+			        SELECTEDVALUE('Classificação_Construtores'[ConstrutorID]),
+			        REMOVEFILTERS('Classificação_Construtores'),
+			        'Classificação_Construtores'[CorridaID] = CorridaFinal,
+			        'Classificação_Construtores'[Posição] = 1
+			    )
+			RETURN
+			    IF(
+			        ISBLANK(CorridaFinal),
+			        "Selecione uma temporada",
+			        COALESCE(
+			            LOOKUPVALUE(
+			                Construtores[Nome do Construtor],
+			                Construtores[ConstrutorID], IdCampeao
+			            ),
+			            "Sem classificação disponível"
+			        )
+			    )
+		lineageTag: d65cd72e-f53a-4e22-9345-c045672252ab
+
+	measure 'Posição Final dos Pilotos' =
+			
+			VAR CorridaFinal = [Última Corrida da Temporada]
+			RETURN
+			    IF(
+			        NOT ISBLANK(CorridaFinal),
+			        CALCULATE(
+			            SELECTEDVALUE('Classificação_Pilotos'[Posição]),
+			            REMOVEFILTERS(Corridas),
+			            'Classificação_Pilotos'[CorridaID] = CorridaFinal
+			        )
+			    )
+		formatString: 0
+		lineageTag: ffe4ff96-3663-4583-a475-cae482b87408
+
+	measure 'Pontos Finais dos Pilotos' =
+			
+			VAR CorridaFinal = [Última Corrida da Temporada]
+			RETURN
+			    IF(
+			        NOT ISBLANK(CorridaFinal),
+			        CALCULATE(
+			            SUM('Classificação_Pilotos'[Pontos]),
+			            REMOVEFILTERS(Corridas),
+			            'Classificação_Pilotos'[CorridaID] = CorridaFinal
+			        )
+			    )
+		lineageTag: ff7d8f66-644d-4619-9f5f-68b142d1e081
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Vitórias Finais dos Pilotos' =
+			
+			VAR CorridaFinal = [Última Corrida da Temporada]
+			RETURN
+			    IF(
+			        NOT ISBLANK(CorridaFinal),
+			        CALCULATE(
+			            SUM('Classificação_Pilotos'[Vitorias]),
+			            REMOVEFILTERS(Corridas),
+			            'Classificação_Pilotos'[CorridaID] = CorridaFinal
+			        )
+			    )
+		formatString: 0
+		lineageTag: 1131c6e3-f6a4-4aa6-85d0-7d252064cce2
+
+	measure 'Posição Final dos Construtores' =
+			
+			VAR CorridaFinal = [Última Corrida da Temporada]
+			RETURN
+			    IF(
+			        NOT ISBLANK(CorridaFinal),
+			        CALCULATE(
+			            SELECTEDVALUE('Classificação_Construtores'[Posição]),
+			            REMOVEFILTERS(Corridas),
+			            'Classificação_Construtores'[CorridaID] = CorridaFinal
+			        )
+			    )
+		formatString: 0
+		lineageTag: 78ff41b3-f669-4779-a014-251a0b509949
+
+	measure 'Pontos Finais dos Construtores' =
+			
+			VAR CorridaFinal = [Última Corrida da Temporada]
+			RETURN
+			    IF(
+			        NOT ISBLANK(CorridaFinal),
+			        CALCULATE(
+			            SUM('Classificação_Construtores'[Pontos]),
+			            REMOVEFILTERS(Corridas),
+			            'Classificação_Construtores'[CorridaID] = CorridaFinal
+			        )
+			    )
+		lineageTag: b2feb754-70a7-4bbc-8f8b-409ce729767a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Vitórias Finais dos Construtores' =
+			
+			VAR CorridaFinal = [Última Corrida da Temporada]
+			RETURN
+			    IF(
+			        NOT ISBLANK(CorridaFinal),
+			        CALCULATE(
+			            SUM('Classificação_Construtores'[Vitórias]),
+			            REMOVEFILTERS(Corridas),
+			            'Classificação_Construtores'[CorridaID] = CorridaFinal
+			        )
+			    )
+		formatString: 0
+		lineageTag: e261bd5a-e3f1-41e4-ad3f-5f01da74ca58
+
+	measure 'Pontos Acumulados no Campeonato' =
+			
+			IF(
+			    HASONEVALUE(Corridas[CorridaID]),
+			    SUM('Classificação_Pilotos'[Pontos])
+			)
+		lineageTag: 7a813db8-e902-417e-88ff-410dc6ec599a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Saldo de Posições no GP' =
+			
+			VAR Largada =
+			    SELECTEDVALUE(Resultados[Grid])
+			VAR PosicaoFinal =
+			    SELECTEDVALUE(Resultados[Posição])
+			RETURN
+			    IF(
+			        HASONEVALUE(Temporadas[Ano])
+			            && HASONEVALUE(Corridas[CorridaID])
+			            && HASONEVALUE(Resultados[ResultadoID])
+			            && NOT ISBLANK(Largada)
+			            && Largada > 0
+			            && NOT ISBLANK(PosicaoFinal)
+			            && PosicaoFinal > 0,
+			        Largada - PosicaoFinal
+			    )
+		formatString: 0
+		lineageTag: 641b5142-9adf-4def-beea-72fc540bcf88
+
+	column ClassificaçãoID
+		dataType: int64
+		formatString: 0
+		lineageTag: 698ad9a8-763d-4007-b032-1cf39f75eaef
+		summarizeBy: count
+		sourceColumn: ClassificaçãoID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CorridaID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ca27fee-aba9-48a4-96fa-4c080d69a252
+		summarizeBy: none
+		sourceColumn: CorridaID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PilotoID
+		dataType: int64
+		formatString: 0
+		lineageTag: aa9e5dcb-ff21-4fe3-8fb0-6ad9d3af4579
+		summarizeBy: none
+		sourceColumn: PilotoID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConstrutorID
+		dataType: int64
+		formatString: 0
+		lineageTag: 26caeea8-ae5e-4f39-ade7-0291826afa4e
+		summarizeBy: none
+		sourceColumn: ConstrutorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Número do Piloto'
+		dataType: string
+		lineageTag: 9747c08c-dd1f-4c4b-836e-610e370a90f9
+		summarizeBy: none
+		sourceColumn: Número do Piloto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Posição
+		dataType: int64
+		formatString: 0
+		lineageTag: 88ed28e8-4a6b-4920-9287-f3fc1ad64a15
+		summarizeBy: sum
+		sourceColumn: Posição
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tempo_Q1
+		dataType: string
+		lineageTag: c4823e91-a3bf-4fca-a34a-a0674580c3d7
+		summarizeBy: none
+		sourceColumn: Tempo_Q1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tempo_Q2
+		dataType: string
+		lineageTag: f1e43edc-44f9-44e7-80de-d655d8064602
+		summarizeBy: none
+		sourceColumn: Tempo_Q2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tempo_Q3
+		dataType: string
+		lineageTag: af0cfbcb-5a07-4b4a-976c-eeb72d55686a
+		summarizeBy: none
+		sourceColumn: Tempo_Q3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Q1 em Segundos'
+		dataType: double
+		lineageTag: b6b762d5-6518-4602-9bf4-cb3c95fd8618
+		summarizeBy: sum
+		sourceColumn: Q1 em Segundos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Q2 em Segundos'
+		dataType: double
+		lineageTag: 71a35982-d130-4196-8569-c6dbc5551327
+		summarizeBy: sum
+		sourceColumn: Q2 em Segundos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Q3 em Segundos'
+		dataType: double
+		lineageTag: ddcb97ed-fdd1-43f7-bd9b-4b00425fec06
+		summarizeBy: sum
+		sourceColumn: Q3 em Segundos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Classificação = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\leona\OneDrive\Área de Trabalho\Datasets Kaggle\Dataset F1\qualifying.csv"),[Delimiter=",", Columns=9, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"qualifyId", Int64.Type}, {"raceId", Int64.Type}, {"driverId", Int64.Type}, {"constructorId", Int64.Type}, {"number", Int64.Type}, {"position", Int64.Type}, {"q1", type text}, {"q2", type text}, {"q3", type text}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"qualifyId", "ClassificaçãoID"}, {"raceId", "CorridaID"}, {"driverId", "PilotoID"}, {"constructorId", "ConstrutorID"}, {"number", "Número"}, {"position", "Posição"}, {"q1", "Classificação_1"}, {"q2", "Classificação_2"}, {"q3", "Classificação_3"}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colunas Renomeadas","\N",null,Replacer.ReplaceValue,{"Classificação_1"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","\N",null,Replacer.ReplaceValue,{"Classificação_2"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1","\N",null,Replacer.ReplaceValue,{"Classificação_3"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Valor Substituído2",{{"Número", "Número do Piloto"}, {"Classificação_1", "Tempo_Q1"}, {"Classificação_2", "Tempo_Q2"}, {"Classificação_3", "Tempo_Q3"}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Renomeadas1",{{"Número do Piloto", type text}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Tipo Alterado1", "Q1 em Segundos", each let
+				    tempo = [Tempo_Q1]
+				in
+				    if tempo = null then
+				        null
+				    else
+				        Number.FromText(Text.BeforeDelimiter(tempo, ":"), "en-US") * 60
+				        + Number.FromText(Text.AfterDelimiter(tempo, ":"), "en-US")),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Personalização Adicionada", "Q2 em Segundos", each let
+				    tempo = [Tempo_Q2]
+				in
+				    if tempo = null then
+				        null
+				    else
+				        Number.FromText(Text.BeforeDelimiter(tempo, ":"), "en-US") * 60
+				        + Number.FromText(Text.AfterDelimiter(tempo, ":"), "en-US")),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Personalização Adicionada1", "Q3 em Segundos", each let
+				    tempo = [Tempo_Q3]
+				in
+				    if tempo = null then
+				        null
+				    else
+				        Number.FromText(Text.BeforeDelimiter(tempo, ":"), "en-US") * 60
+				        + Number.FromText(Text.AfterDelimiter(tempo, ":"), "en-US")),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Personalização Adicionada2",{{"Q1 em Segundos", type number}, {"Q2 em Segundos", type number}, {"Q3 em Segundos", type number}})
+				in
+				    #"Tipo Alterado2"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

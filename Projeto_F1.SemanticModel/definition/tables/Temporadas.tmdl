@@ -1,0 +1,61 @@
+table Temporadas
+	lineageTag: 313840c3-c32f-40f5-8876-831892e1d8e0
+
+	measure 'Vencedor do GP' =
+			
+			VAR CorridaAtual =
+			    SELECTEDVALUE(Corridas[CorridaID])
+			VAR Vencedores =
+			    CALCULATETABLE(
+			        VALUES(Resultados[PilotoID]),
+			        REMOVEFILTERS(Resultados),
+			        Resultados[CorridaID] = CorridaAtual,
+			        Resultados[Posição] = 1
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(CorridaAtual),
+			        CONCATENATEX(
+			            Vencedores,
+			            LOOKUPVALUE(
+			                Pilotos[Nome do Piloto],
+			                Pilotos[PilotoID], Resultados[PilotoID]
+			            ),
+			            " / ",
+			            Resultados[PilotoID], ASC
+			        )
+			    )
+		lineageTag: 96aa6f93-2538-4cfc-9ff2-3b27d3b9a48a
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 81f972a9-6482-45fe-9ab3-3c0420b3fb8f
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column URL
+		dataType: string
+		lineageTag: f6162eb1-0a02-4e80-81f2-88ba0ba731d6
+		summarizeBy: none
+		sourceColumn: URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Temporadas = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\leona\OneDrive\Área de Trabalho\Datasets Kaggle\Dataset F1\seasons.csv"),[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"year", Int64.Type}, {"url", type text}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"year", "Ano"}, {"url", "URL"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

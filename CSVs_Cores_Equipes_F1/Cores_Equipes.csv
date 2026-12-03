@@ -1,0 +1,213 @@
+﻿ConstrutorID;ConstrutorREF;Equipe;PrimeiroAno;UltimoAno;GPsComRegistro;CorHEX;TipoPaleta;FamiliaVisual;ContrasteSobre171B24
+1;mclaren;McLaren;1968;2024;929;#FF8000;Escolha visual do projeto;mclaren;6.84
+2;bmw_sauber;BMW Sauber;2006;2009;70;#4CA7E8;Escolha visual do projeto;bmw_sauber;6.56
+3;williams;Williams;1975;2024;843;#64C4FF;Escolha visual do projeto;williams;8.93
+4;renault;Renault;1977;2020;403;#FFD740;Escolha visual do projeto;renault;12.35
+5;toro_rosso;Toro Rosso;2006;2019;268;#7B8CFF;Escolha visual do projeto;toro_rosso;5.77
+6;ferrari;Ferrari;1950;2024;1100;#E80020;Escolha visual do projeto;ferrari;3.65
+7;toyota;Toyota;2002;2009;140;#F85B66;Escolha visual do projeto;toyota;5.48
+8;super_aguri;Super Aguri;2006;2008;39;#F27C82;Escolha visual do projeto;super_aguri;6.55
+9;red_bull;Red Bull;2005;2024;394;#3671C6;Escolha visual do projeto;red_bull;3.56
+10;force_india;Force India;2008;2018;212;#F58BC2;Escolha visual do projeto;force_india;7.68
+11;honda;Honda;1964;2008;88;#F5F5F5;Escolha visual do projeto;honda;15.81
+12;spyker;Spyker;2007;2007;17;#FF9A42;Escolha visual do projeto;spyker;8.17
+13;mf1;MF1;2006;2006;14;#D46C8C;Escolha visual do projeto;mf1;5.19
+14;spyker_mf1;Spyker MF1;2006;2006;4;#F89C60;Escolha visual do projeto;spyker_mf1;8.14
+15;sauber;Sauber;1993;2024;419;#52E252;Escolha visual do projeto;sauber;10.14
+16;bar;BAR;1999;2005;118;#E2E8F0;Escolha visual do projeto;bar;13.98
+17;jordan;Jordan;1991;2005;250;#FFE45C;Escolha visual do projeto;jordan;13.54
+18;minardi;Minardi;1985;2005;345;#C5C8D0;Escolha visual do projeto;minardi;10.3
+19;jaguar;Jaguar;2000;2004;85;#49B67D;Escolha visual do projeto;jaguar;6.79
+20;prost;Prost;1997;2001;83;#748DFF;Escolha visual do projeto;prost;5.74
+21;arrows;Arrows;1978;2002;296;#FF8C42;Escolha visual do projeto;arrows;7.45
+22;benetton;Benetton;1986;2001;260;#55C887;Escolha visual do projeto;benetton;8.2
+23;brawn;Brawn;2009;2009;17;#DBF453;Escolha visual do projeto;brawn;14.01
+24;stewart;Stewart;1997;1999;49;#E6ECF3;Escolha visual do projeto;stewart;14.49
+25;tyrrell;Tyrrell;1970;1998;433;#7AA7FF;Escolha visual do projeto;tyrrell;7.22
+26;lola;Lola;1962;1997;88;#E45BBD;Escolha visual do projeto;lola;5.36
+27;ligier;Ligier;1976;1996;330;#68A5F5;Escolha visual do projeto;ligier;6.8
+28;forti;Forti;1995;1996;27;#FFD15C;Escolha visual do projeto;forti;11.92
+29;footwork;Footwork;1991;1996;97;#ED8A9A;Escolha visual do projeto;footwork;7.14
+30;pacific;Pacific;1994;1995;33;#A8B6D3;Escolha visual do projeto;pacific;8.45
+31;simtek;Simtek;1994;1995;21;#C69AF4;Escolha visual do projeto;simtek;7.66
+32;team_lotus;Team Lotus;1958;1994;395;#D4AF37;Escolha visual do projeto;team_lotus;8.19
+33;larrousse;Larrousse;1987;1994;114;#74B7B0;Escolha visual do projeto;larrousse;7.5
+34;brabham;Brabham;1962;1992;308;#4CAE94;Escolha visual do projeto;brabham;6.39
+35;dallara;Dallara;1988;1992;80;#F5766B;Escolha visual do projeto;dallara;6.31
+36;fondmetal;Fondmetal;1991;1992;29;#B8B4D4;Escolha visual do projeto;fondmetal;8.63
+37;march;March;1970;1992;196;#F5A862;Escolha visual do projeto;march;8.75
+38;moda;Andrea Moda;1992;1992;8;#C5A963;Escolha visual do projeto;moda;7.57
+39;ags;AGS;1986;1991;78;#F7CE68;Escolha visual do projeto;ags;11.47
+40;lambo;Lambo;1991;1991;16;#7D94CF;Escolha visual do projeto;lambo;5.75
+41;leyton;Leyton House;1990;1991;32;#56D4CE;Escolha visual do projeto;leyton;9.6
+42;coloni;Coloni;1987;1991;65;#F4C35A;Escolha visual do projeto;coloni;10.5
+44;eurobrun;Euro Brun;1988;1990;46;#F59659;Escolha visual do projeto;eurobrun;7.7
+45;osella;Osella;1980;1990;171;#79A7DB;Escolha visual do projeto;osella;6.86
+46;onyx;Onyx;1989;1990;26;#8BD8DA;Escolha visual do projeto;onyx;10.61
+47;life;Life;1990;1990;14;#EB7981;Escolha visual do projeto;life;6.22
+48;rial;Rial;1988;1989;32;#82B7EA;Escolha visual do projeto;rial;8.13
+49;zakspeed;Zakspeed;1985;1989;74;#EB7181;Escolha visual do projeto;zakspeed;5.92
+50;ram;RAM;1983;1985;44;#A2BAD2;Escolha visual do projeto;ram;8.61
+51;alfa;Alfa Romeo;1950;2023;216;#E76575;Escolha visual do projeto;alfa;5.35
+52;spirit;Spirit;1983;1985;25;#B2C4E4;Escolha visual do projeto;spirit;9.77
+53;toleman;Toleman;1981;1985;70;#6CA9E8;Escolha visual do projeto;toleman;6.96
+54;ats;ATS;1963;1984;116;#F5D76B;Escolha visual do projeto;ats;12.16
+55;theodore;Theodore;1978;1983;51;#F49D82;Escolha visual do projeto;theodore;8.2
+56;fittipaldi;Fittipaldi;1975;1982;119;#E7D561;Escolha visual do projeto;fittipaldi;11.56
+57;ensign;Ensign;1973;1982;133;#EA7B7B;Escolha visual do projeto;ensign;6.25
+58;shadow;Shadow;1973;1980;98;#B6B9C6;Escolha visual do projeto;shadow;8.82
+59;wolf;Wolf;1976;1979;64;#C8B263;Escolha visual do projeto;wolf;8.21
+60;merzario;Merzario;1978;1979;31;#F07B76;Escolha visual do projeto;merzario;6.4
+61;kauhsen;Kauhsen;1979;1979;2;#D8B672;Escolha visual do projeto;kauhsen;8.91
+62;rebaque;Rebaque;1979;1979;3;#AF9E73;Escolha visual do projeto;rebaque;6.53
+63;surtees;Surtees;1970;1978;119;#75BAE9;Escolha visual do projeto;surtees;8.17
+64;hesketh;Hesketh;1974;1978;60;#E9E9ED;Escolha visual do projeto;hesketh;14.23
+65;martini;Martini;1978;1978;8;#8DC4E9;Escolha visual do projeto;martini;9.19
+66;brm;BRM;1951;1977;208;#71B58C;Escolha visual do projeto;brm;7.13
+67;penske;Penske;1974;1977;41;#9DC8EF;Escolha visual do projeto;penske;9.8
+68;lec;LEC;1977;1977;5;#A7BEDB;Escolha visual do projeto;lec;9.05
+69;mcguire;McGuire;1977;1977;1;#98C8A0;Escolha visual do projeto;mcguire;9.11
+70;boro;Boro;1976;1977;8;#F1B579;Escolha visual do projeto;boro;9.54
+71;apollon;Apollon;1977;1977;1;#D5B0CD;Escolha visual do projeto;apollon;8.96
+72;kojima;Kojima;1976;1977;2;#D6DCE5;Escolha visual do projeto;kojima;12.5
+73;parnelli;Parnelli;1974;1976;16;#86ADEA;Escolha visual do projeto;parnelli;7.53
+74;maki;Maki;1974;1976;8;#A3CEE1;Escolha visual do projeto;maki;10.23
+75;hill;Embassy Hill;1975;1975;11;#D4C16D;Escolha visual do projeto;hill;9.56
+76;lyncar;Lyncar;1974;1975;2;#72C69B;Escolha visual do projeto;lyncar;8.42
+77;trojan;Trojan;1974;1974;8;#D5A36C;Escolha visual do projeto;trojan;7.62
+78;amon;Amon;1974;1974;4;#C8D2DF;Escolha visual do projeto;amon;11.27
+79;token;Token;1974;1974;4;#81C6AB;Escolha visual do projeto;token;8.7
+80;iso_marlboro;Iso Marlboro;1973;1974;30;#E89A9A;Escolha visual do projeto;iso_marlboro;7.81
+81;tecno;Tecno;1972;1973;10;#C8A8E4;Escolha visual do projeto;tecno;8.35
+82;matra;Matra;1967;1972;47;#6FB8FF;Escolha visual do projeto;matra;8.19
+83;politoys;Politoys;1972;1972;1;#81B9C5;Escolha visual do projeto;politoys;7.94
+84;connew;Connew;1972;1972;1;#E98C82;Escolha visual do projeto;connew;7.01
+85;bellasi;Bellasi;1970;1971;6;#C7A6D8;Escolha visual do projeto;bellasi;8.1
+86;tomaso;De Tomaso;1962;1970;14;#76B8EB;Escolha visual do projeto;tomaso;8.06
+87;cooper;Cooper;1950;1962;33;#6CBD95;Escolha visual do projeto;cooper;7.67
+88;eagle;Eagle;;;0;#89B6E9;Escolha visual do projeto;eagle;8.15
+89;lds;LDS;1962;1968;3;#A0CFAB;Escolha visual do projeto;lds;9.85
+90;protos;Protos;1967;1967;1;#D7C57F;"Cor categórica proposta; referência histórica pendente";protos;10.0
+91;shannon;Shannon;1966;1966;1;#9ED77F;"Cor categórica proposta; referência histórica pendente";shannon;10.24
+92;scirocco;Scirocco;1963;1964;10;#7FCAD7;"Cor categórica proposta; referência histórica pendente";scirocco;9.3
+93;re;RE;1965;1965;1;#B6D77F;"Cor categórica proposta; referência histórica pendente";re;10.68
+94;brp;BRP;1963;1964;13;#D7D27F;"Cor categórica proposta; referência histórica pendente";brp;11.01
+95;porsche;Porsche;1957;1964;34;#C2CAD7;Escolha visual do projeto;porsche;10.44
+96;derrington;Derrington;1964;1964;1;#7FD79B;"Cor categórica proposta; referência histórica pendente";derrington;9.93
+97;gilby;Gilby;1961;1963;7;#8ED77F;"Cor categórica proposta; referência histórica pendente";gilby;9.99
+98;stebro;Stebro;1963;1963;1;#D7B57F;"Cor categórica proposta; referência histórica pendente";stebro;8.87
+99;emeryson;Emeryson;1956;1962;9;#7F91D7;"Cor categórica proposta; referência histórica pendente";emeryson;5.69
+100;enb;ENB;1962;1962;1;#D77FA3;"Cor categórica proposta; referência histórica pendente";enb;6.12
+101;jbw;JBW;1959;1961;6;#7FD7BE;"Cor categórica proposta; referência histórica pendente";jbw;10.15
+102;ferguson;Ferguson;1961;1961;1;#7FD7C8;"Cor categórica proposta; referência histórica pendente";ferguson;10.22
+103;mbm;MBM;1961;1961;1;#D7CB7F;"Cor categórica proposta; referência histórica pendente";mbm;10.45
+104;behra-porsche;Behra-Porsche;1960;1960;2;#D77F94;"Cor categórica proposta; referência histórica pendente";behra-porsche;6.03
+105;maserati;Maserati;1950;1960;73;#EE6971;Escolha visual do projeto;maserati;5.66
+106;scarab;Scarab;1960;1960;5;#83B7E4;Escolha visual do projeto;scarab;8.09
+107;watson;Watson;1950;1960;9;#ACD77F;"Cor categórica proposta; referência histórica pendente";watson;10.49
+108;epperly;Epperly;1955;1960;5;#D77FB1;"Cor categórica proposta; referência histórica pendente";epperly;6.2
+109;phillips;Phillips;1954;1960;7;#7FB5D7;"Cor categórica proposta; referência histórica pendente";phillips;7.79
+110;lesovsky;Lesovsky;1950;1960;9;#7FBAD7;"Cor categórica proposta; referência histórica pendente";lesovsky;8.13
+111;trevis;Trevis;1951;1960;4;#98D77F;"Cor categórica proposta; referência histórica pendente";trevis;10.14
+112;meskowski;Meskowski;1960;1960;1;#BE7FD7;"Cor categórica proposta; referência histórica pendente";meskowski;5.91
+113;kurtis_kraft;Kurtis Kraft;1950;1960;12;#907FD7;"Cor categórica proposta; referência histórica pendente";kurtis_kraft;5.09
+114;kuzma;Kuzma;1951;1960;10;#7FD78C;"Cor categórica proposta; referência histórica pendente";kuzma;9.85
+115;vhristensen;Christensen;1959;1960;2;#CF7FD7;"Cor categórica proposta; referência histórica pendente";vhristensen;6.29
+116;ewing;Ewing;1950;1960;2;#8D7FD7;"Cor categórica proposta; referência histórica pendente";ewing;5.05
+117;aston_martin;Aston Martin;1959;2024;96;#229971;Escolha visual do projeto;aston_martin;4.81
+118;vanwall;Vanwall;1954;1960;29;#70B882;Escolha visual do projeto;vanwall;7.28
+119;moore;Moore;1950;1959;3;#7FD6D7;"Cor categórica proposta; referência histórica pendente";moore;10.26
+120;dunn;Dunn;1957;1959;3;#D77FA6;"Cor categórica proposta; referência histórica pendente";dunn;6.13
+121;elder;Elder;1959;1959;1;#93D77F;"Cor categórica proposta; referência histórica pendente";elder;10.07
+122;sutton;Sutton;1959;1959;1;#847FD7;"Cor categórica proposta; referência histórica pendente";sutton;4.92
+123;fry;Fry;1959;1959;1;#D7BF7F;"Cor categórica proposta; referência histórica pendente";fry;9.56
+124;tec-mec;Tec-Mec;1959;1959;1;#D77FB4;"Cor categórica proposta; referência histórica pendente";tec-mec;6.22
+125;connaught;Connaught;1952;1959;18;#7BC7A3;Escolha visual do projeto;connaught;8.65
+126;alta;Alta;1950;1952;5;#86C49A;Escolha visual do projeto;alta;8.51
+127;osca;OSCA;1951;1958;5;#F18B94;Escolha visual do projeto;osca;7.27
+128;gordini;Gordini;1952;1956;33;#6CA7E5;Escolha visual do projeto;gordini;6.81
+129;stevens;Stevens;1950;1956;6;#D7AE7F;"Cor categórica proposta; referência histórica pendente";stevens;8.41
+130;bugatti;Bugatti;1956;1956;1;#79BEEB;Escolha visual do projeto;bugatti;8.52
+131;mercedes;Mercedes;1954;2024;317;#27F4D2;Escolha visual do projeto;mercedes;12.27
+132;lancia;Lancia;1954;1955;4;#F08087;Escolha visual do projeto;lancia;6.68
+133;hwm;HWM;1951;1955;16;#D77FCD;"Cor categórica proposta; referência histórica pendente";hwm;6.41
+134;schroeder;Schroeder;1951;1955;4;#8AD77F;"Cor categórica proposta; referência histórica pendente";schroeder;9.93
+135;pawl;Pawl;1951;1955;3;#7F9FD7;"Cor categórica proposta; referência histórica pendente";pawl;6.44
+136;pankratz;Pankratz;1954;1955;2;#D77F80;"Cor categórica proposta; referência histórica pendente";pankratz;5.94
+137;arzani-volpini;Arzani-Volpini;1955;1955;1;#AB7FD7;"Cor categórica proposta; referência histórica pendente";arzani-volpini;5.54
+138;nichels;Nichels;1950;1954;2;#B4D77F;"Cor categórica proposta; referência histórica pendente";nichels;10.64
+139;bromme;Bromme;1951;1954;4;#87D77F;"Cor categórica proposta; referência histórica pendente";bromme;9.89
+140;klenk;Klenk;1954;1954;1;#83D77F;"Cor categórica proposta; referência histórica pendente";klenk;9.84
+141;simca;Simca;1950;1953;15;#7FD7AE;"Cor categórica proposta; referência histórica pendente";simca;10.04
+142;turner;Turner;1953;1953;1;#C8D77F;"Cor categórica proposta; referência histórica pendente";turner;11.06
+143;del_roy;Del Roy;1953;1953;1;#D77FC5;"Cor categórica proposta; referência histórica pendente";del_roy;6.34
+144;veritas;Veritas;1951;1953;6;#8B7FD7;"Cor categórica proposta; referência histórica pendente";veritas;5.02
+145;bmw;BMW;1952;1953;2;#7DC5F0;Escolha visual do projeto;bmw;9.12
+146;emw;EMW;1953;1953;1;#E9ABB1;Escolha visual do projeto;emw;8.96
+147;afm;AFM;1952;1953;4;#7FD7AE;"Cor categórica proposta; referência histórica pendente";afm;10.04
+148;frazer_nash;Frazer Nash;1952;1952;4;#9ED77F;"Cor categórica proposta; referência histórica pendente";frazer_nash;10.24
+149;sherman;Sherman;1951;1952;2;#D77FD5;"Cor categórica proposta; referência histórica pendente";sherman;6.47
+150;deidt;Deidt;1950;1952;3;#D17FD7;"Cor categórica proposta; referência histórica pendente";deidt;6.34
+151;era;ERA;1950;1952;7;#93B98A;Escolha visual do projeto;era;7.83
+152;butterworth;Aston Butterworth;1952;1952;4;#94D77F;"Cor categórica proposta; referência histórica pendente";butterworth;10.08
+153;cisitalia;Cisitalia;1952;1952;1;#DD8791;Escolha visual do projeto;cisitalia;6.52
+154;lago;Talbot-Lago;1950;1951;13;#9FBEE9;Escolha visual do projeto;lago;9.04
+155;hall;Hall;1951;1951;1;#B2D77F;"Cor categórica proposta; referência histórica pendente";hall;10.6
+156;marchese;Marchese;1950;1951;2;#D7907F;"Cor categórica proposta; referência histórica pendente";marchese;6.72
+157;langley;Langley;1950;1950;1;#7F94D7;"Cor categórica proposta; referência histórica pendente";langley;5.84
+158;rae;Rae;1950;1950;1;#D77F95;"Cor categórica proposta; referência histórica pendente";rae;6.04
+159;olson;Olson;1950;1950;1;#7FD7CE;"Cor categórica proposta; referência histórica pendente";olson;10.27
+160;wetteroth;Wetteroth;1950;1950;1;#C07FD7;"Cor categórica proposta; referência histórica pendente";wetteroth;5.96
+161;adams;Adams;1950;1950;1;#7FD7B7;"Cor categórica proposta; referência histórica pendente";adams;10.1
+162;snowberger;Snowberger;1950;1950;1;#D77FB4;"Cor categórica proposta; referência histórica pendente";snowberger;6.22
+163;milano;Milano;1950;1950;1;#E897A1;Escolha visual do projeto;milano;7.69
+164;hrt;HRT;2010;2012;58;#CEB477;Escolha visual do projeto;hrt;8.55
+166;virgin;Virgin;2010;2011;38;#EA7777;Escolha visual do projeto;virgin;6.08
+167;cooper-maserati;Cooper-Maserati;1959;1969;46;#6CBD95;"Escolha visual por família de nome; IDs preservados";cooper;7.67
+168;cooper-osca;Cooper-OSCA;1959;1959;1;#6CBD95;"Escolha visual por família de nome; IDs preservados";cooper;7.67
+169;cooper-borgward;Cooper-Borgward;1959;1959;2;#6CBD95;"Escolha visual por família de nome; IDs preservados";cooper;7.67
+170;cooper-climax;Cooper-Climax;1959;1968;67;#6CBD95;"Escolha visual por família de nome; IDs preservados";cooper;7.67
+171;cooper-castellotti;Cooper-Castellotti;1960;1960;5;#6CBD95;"Escolha visual por família de nome; IDs preservados";cooper;7.67
+172;lotus-climax;Lotus-Climax;1961;1967;56;#D4AF37;"Escolha visual por família de nome; IDs preservados";team_lotus;8.19
+173;lotus-maserati;Lotus-Maserati;1961;1963;2;#D4AF37;"Escolha visual por família de nome; IDs preservados";team_lotus;8.19
+174;de_tomaso-osca;De Tomaso-Osca;1961;1962;3;#76B8EB;"Escolha visual por família de nome; IDs preservados";tomaso;8.06
+175;de_tomaso-alfa_romeo;De Tomaso-Alfa Romeo;1961;1962;2;#76B8EB;"Escolha visual por família de nome; IDs preservados";tomaso;8.06
+176;lotus-brm;Lotus-BRM;1962;1967;51;#D4AF37;"Escolha visual por família de nome; IDs preservados";team_lotus;8.19
+177;lotus-borgward;Lotus-Borgward;1962;1963;2;#D4AF37;"Escolha visual por família de nome; IDs preservados";team_lotus;8.19
+178;cooper-alfa_romeo;Cooper-Alfa Romeo;1962;1962;1;#6CBD95;"Escolha visual por família de nome; IDs preservados";cooper;7.67
+179;de_tomaso-ferrari;De Tomaso-Ferrari;1963;1963;1;#76B8EB;"Escolha visual por família de nome; IDs preservados";tomaso;8.06
+180;lotus-ford;Lotus-Ford;1963;1971;44;#D4AF37;"Escolha visual por família de nome; IDs preservados";team_lotus;8.19
+181;brabham-brm;Brabham-BRM;1964;1966;24;#4CAE94;"Escolha visual por família de nome; IDs preservados";brabham;6.39
+182;brabham-ford;Brabham-Ford;1964;1979;23;#4CAE94;"Escolha visual por família de nome; IDs preservados";brabham;6.39
+183;brabham-climax;Brabham-Climax;1964;1969;35;#4CAE94;"Escolha visual por família de nome; IDs preservados";brabham;6.39
+184;lds-climax;LDS-Climax;1965;1967;2;#A0CFAB;"Escolha visual por família de nome; IDs preservados";lds;9.85
+185;lds-alfa_romeo;LDS-Alfa Romeo;1965;1965;1;#A0CFAB;"Escolha visual por família de nome; IDs preservados";lds;9.85
+186;cooper-ford;Cooper-Ford;1965;1965;2;#6CBD95;"Escolha visual por família de nome; IDs preservados";cooper;7.67
+187;mclaren-ford;McLaren-Ford;1966;1970;39;#FF8000;"Escolha visual por família de nome; IDs preservados";mclaren;6.84
+188;mclaren-seren;McLaren-Serenissima;1966;1966;2;#FF8000;"Escolha visual por família de nome; IDs preservados";mclaren;6.84
+189;eagle-climax;Eagle-Climax;1966;1969;13;#89B6E9;"Escolha visual por família de nome; IDs preservados";eagle;8.15
+190;eagle-weslake;Eagle-Weslake;1966;1968;17;#89B6E9;"Escolha visual por família de nome; IDs preservados";eagle;8.15
+191;brabham-repco;Brabham-Repco;1966;1969;33;#4CAE94;"Escolha visual por família de nome; IDs preservados";brabham;6.39
+192;cooper-ferrari;Cooper-Ferrari;1966;1966;2;#6CBD95;"Escolha visual por família de nome; IDs preservados";cooper;7.67
+193;cooper-ats;Cooper-ATS;1967;1967;1;#6CBD95;"Escolha visual por família de nome; IDs preservados";cooper;7.67
+194;mclaren-brm;McLaren-BRM;1967;1968;14;#FF8000;"Escolha visual por família de nome; IDs preservados";mclaren;6.84
+195;cooper-brm;Cooper-BRM;1968;1968;12;#6CBD95;"Escolha visual por família de nome; IDs preservados";cooper;7.67
+196;matra-ford;Matra-Ford;1968;1969;23;#6FB8FF;"Escolha visual por família de nome; IDs preservados";matra;8.19
+197;brm-ford;BRM-Ford;1969;1969;1;#71B58C;"Escolha visual por família de nome; IDs preservados";brm;7.13
+198;mclaren-alfa_romeo;McLaren-Alfa Romeo;1970;1970;10;#FF8000;"Escolha visual por família de nome; IDs preservados";mclaren;6.84
+199;march-alfa_romeo;March-Alfa Romeo;1971;1971;8;#F5A862;"Escolha visual por família de nome; IDs preservados";march;8.75
+200;march-ford;March-Ford;1971;1971;11;#F5A862;"Escolha visual por família de nome; IDs preservados";march;8.75
+201;lotus-pw;"Lotus-Pratt &amp; Whitney";1971;1971;3;#D4AF37;"Escolha visual por família de nome; IDs preservados";team_lotus;8.19
+202;shadow-ford;Shadow-Ford;1975;1975;14;#B6B9C6;"Escolha visual por família de nome; IDs preservados";shadow;8.82
+203;shadow-matra;Shadow-Matra;1975;1975;2;#B6B9C6;"Escolha visual por família de nome; IDs preservados";shadow;8.82
+204;brabham-alfa_romeo;Brabham-Alfa Romeo;1976;1979;29;#4CAE94;"Escolha visual por família de nome; IDs preservados";brabham;6.39
+205;lotus_racing;Lotus;2010;2011;38;#63BC88;Escolha visual do projeto;lotus_racing;7.45
+206;marussia;Marussia;2012;2014;55;#F36D78;Escolha visual do projeto;marussia;5.97
+207;caterham;Caterham;2012;2014;56;#5BCA93;Escolha visual do projeto;caterham;8.46
+208;lotus_f1;Lotus F1;2012;2015;77;#E0BD63;Escolha visual do projeto;lotus_f1;9.54
+209;manor;Manor Marussia;2015;2016;39;#DA84BD;Escolha visual do projeto;manor;6.58
+210;haas;Haas F1 Team;2016;2024;190;#B6BABD;Escolha visual do projeto;haas;8.82
+211;racing_point;Racing Point;2019;2020;38;#F596CB;Escolha visual do projeto;racing_point;8.29
+213;alphatauri;AlphaTauri;2020;2023;83;#96ACC9;Escolha visual do projeto;alphatauri;7.42
+214;alpine;Alpine F1 Team;2021;2024;90;#FF87BC;Escolha visual do projeto;alpine;7.75
+215;rb;RB F1 Team;2024;2024;24;#6692FF;Escolha visual do projeto;rb;5.84

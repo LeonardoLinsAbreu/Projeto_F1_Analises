@@ -1,0 +1,192 @@
+table Cores_Equipes
+	lineageTag: a23fbcc4-0508-4dc3-ad13-293883069f98
+
+	measure 'ConstrutorID de Referência' =
+			
+			VAR PilotoAtual =
+			    SELECTEDVALUE(Pilotos[PilotoID])
+			VAR AnoAtual =
+			    SELECTEDVALUE(Temporadas[Ano])
+			VAR Estatisticas =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            VALUES(Resultados[ConstrutorID]),
+			            "__GPs",
+			                CALCULATE(
+			                    DISTINCTCOUNT(Resultados[CorridaID])
+			                ),
+			            "__UltimaData",
+			                CALCULATE(
+			                    MAXX(
+			                        Resultados,
+			                        RELATED(Corridas[Data da Corrida])
+			                    )
+			                )
+			        ),
+			        REMOVEFILTERS(Resultados),
+			        Resultados[PilotoID] = PilotoAtual,
+			        Corridas[Ano da Corrida] = AnoAtual
+			    )
+			VAR Referencia =
+			    TOPN(
+			        1,
+			        Estatisticas,
+			        [__GPs], DESC,
+			        [__UltimaData], DESC
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(PilotoAtual)
+			            && NOT ISBLANK(AnoAtual)
+			            && COUNTROWS(Referencia) = 1,
+			        MAXX(Referencia, Resultados[ConstrutorID])
+			    )
+		formatString: 0
+		lineageTag: a76f33aa-3e00-4c1f-bbb0-2fa06c8675a8
+
+	measure 'Cor da Equipe de Referência' =
+			
+			VAR IdEquipe =
+			    [ConstrutorID de Referência]
+			RETURN
+			    IF(
+			        ISBLANK(IdEquipe),
+			        "#94A3B8",
+			        COALESCE(
+			            LOOKUPVALUE(
+			                Cores_Equipes[CorHEX],
+			                Cores_Equipes[ConstrutorID], IdEquipe
+			            ),
+			            "#94A3B8"
+			        )
+			    )
+		lineageTag: b986b275-fba4-4f08-91fb-298c85807f3a
+
+	measure 'Cor do Saldo no GP' =
+			
+			VAR Saldo =
+			    [Saldo de Posições no GP]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        Saldo > 0, "#008F5A",
+			        Saldo < 0, "#D32F2F",
+			        "#6B7280"
+			    )
+		lineageTag: f0ca5fbd-119a-4999-9033-0ae4f1ec306a
+
+	measure 'Cor do Mapa de Calor dos Construtores' =
+			
+			VAR Posicao = [Posição Final dos Construtores]
+			RETURN
+			    IF(
+			        Posicao >= 1,
+			        SWITCH(
+			            TRUE(),
+			            Posicao = 1, "#84631F",
+			            Posicao <= 3, "#176853",
+			            Posicao <= 6, "#284C73",
+			            "#353A4D"
+			        )
+			    )
+		lineageTag: c4c369f2-9733-4980-95d2-5c6354299383
+
+	column ConstrutorID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4024447b-f033-48bb-b3fd-1bffb0143bd8
+		summarizeBy: count
+		sourceColumn: ConstrutorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConstrutorREF
+		dataType: string
+		lineageTag: b4a27e9f-f43d-4b7b-9370-0a6aa9d304fa
+		summarizeBy: none
+		sourceColumn: ConstrutorREF
+
+		annotation SummarizationSetBy = Automatic
+
+	column Equipe
+		dataType: string
+		lineageTag: 28b5c698-deba-481c-87de-45d5a5d48337
+		summarizeBy: none
+		sourceColumn: Equipe
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrimeiroAno
+		dataType: int64
+		formatString: 0
+		lineageTag: 7cbcce9a-07ac-455e-88d5-30137c95d413
+		summarizeBy: sum
+		sourceColumn: PrimeiroAno
+
+		annotation SummarizationSetBy = Automatic
+
+	column UltimoAno
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ea228f0-ee39-4001-ae42-9df507ef4d12
+		summarizeBy: sum
+		sourceColumn: UltimoAno
+
+		annotation SummarizationSetBy = Automatic
+
+	column GPsComRegistro
+		dataType: int64
+		formatString: 0
+		lineageTag: 99819d5e-1151-4c90-aef3-dd3080fb41f1
+		summarizeBy: sum
+		sourceColumn: GPsComRegistro
+
+		annotation SummarizationSetBy = Automatic
+
+	column CorHEX
+		dataType: string
+		lineageTag: 592d4743-b501-4f83-881d-f39560c75696
+		summarizeBy: none
+		sourceColumn: CorHEX
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipoPaleta
+		dataType: string
+		lineageTag: ccd47e44-1160-4e2b-bb08-2444ba925279
+		summarizeBy: none
+		sourceColumn: TipoPaleta
+
+		annotation SummarizationSetBy = Automatic
+
+	column FamiliaVisual
+		dataType: string
+		lineageTag: 96eddeaa-e237-457c-b28c-1015d7a27df4
+		summarizeBy: none
+		sourceColumn: FamiliaVisual
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContrasteSobre171B24
+		dataType: int64
+		formatString: 0
+		lineageTag: edb37cfc-469d-4be4-81a0-fbd9c02706e9
+		summarizeBy: sum
+		sourceColumn: ContrasteSobre171B24
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cores_Equipes = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\leona\OneDrive\Área de Trabalho\Projeto_F1_Analises\Pacote_Cores_Equipes_F1\Cores_Equipes.csv"),[Delimiter=";", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Usar a Primeira Linha como Cabeçalho" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Alterar Tipo" = Table.TransformColumnTypes(#"Usar a Primeira Linha como Cabeçalho",{{"ConstrutorID", Int64.Type}, {"ConstrutorREF", type text}, {"Equipe", type text}, {"PrimeiroAno", Int64.Type}, {"UltimoAno", Int64.Type}, {"GPsComRegistro", Int64.Type}, {"CorHEX", type text}, {"TipoPaleta", type text}, {"FamiliaVisual", type text}, {"ContrasteSobre171B24", Int64.Type}})
+				in
+				    #"Alterar Tipo"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

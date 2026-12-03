@@ -1,0 +1,65 @@
+table Resultados_Construtores
+	lineageTag: 228b16ff-1983-4f9c-9866-15c205835669
+
+	column ResultadoConstrutorID
+		dataType: int64
+		formatString: 0
+		lineageTag: fd094aa9-b354-4440-8c79-a50ab5dc712b
+		summarizeBy: count
+		sourceColumn: ResultadoConstrutorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CorridaID
+		dataType: int64
+		formatString: 0
+		lineageTag: ba6554cb-d1c7-4007-a010-aba690a183d7
+		summarizeBy: none
+		sourceColumn: CorridaID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConstrutorID
+		dataType: int64
+		formatString: 0
+		lineageTag: c4ddc251-358a-43c4-b361-3c8d9cea381f
+		summarizeBy: none
+		sourceColumn: ConstrutorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pontos
+		dataType: double
+		formatString: 0
+		lineageTag: e54b691f-5d1b-4263-ab98-f491b9ebea60
+		summarizeBy: sum
+		sourceColumn: Pontos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status do Construtor'
+		dataType: string
+		lineageTag: ef165306-b197-4bc2-bccd-fc0220a4ff38
+		summarizeBy: none
+		sourceColumn: Status do Construtor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Resultados_Construtores = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\leona\OneDrive\Área de Trabalho\Datasets Kaggle\Dataset F1\constructor_results.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"constructorResultsId", Int64.Type}, {"raceId", Int64.Type}, {"constructorId", Int64.Type}, {"points", type text}, {"status", type text}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"constructorResultsId", "ResultadoConstrutorID"}, {"raceId", "CorridaID"}, {"constructorId", "ConstrutorID"}, {"points", "Pontos"}, {"status", "Status"}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colunas Renomeadas","\N",null,Replacer.ReplaceValue,{"Status"}),
+				    #"Tipo Alterado com Localidade" = Table.TransformColumnTypes(#"Valor Substituído", {{"Pontos", type number}}, "en-US"),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Tipo Alterado com Localidade",{{"Status", "Status do Construtor"}})
+				in
+				    #"Colunas Renomeadas1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

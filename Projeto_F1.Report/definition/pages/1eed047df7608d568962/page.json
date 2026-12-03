@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "1eed047df7608d568962",
+  "displayName": "Construtores",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Painel de Construtores da Fórmula 1-3.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "Painel_de_Construtores_da_F_rm23036476917754467.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fill'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "ea365d42ce0d5ce94d9b",
+      "target": "a93202707b4a2a7f2d33",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cdcb273cca776d5da4c9",
+      "target": "a93202707b4a2a7f2d33",
+      "type": "NoFilter"
+    }
+  ]
+}

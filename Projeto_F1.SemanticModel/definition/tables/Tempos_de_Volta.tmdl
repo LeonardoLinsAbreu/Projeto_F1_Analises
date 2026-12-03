@@ -1,0 +1,302 @@
+table Tempos_de_Volta
+	lineageTag: 09dbaf10-9e46-4d7e-8057-709ccf925624
+
+	measure 'Melhor Volta no GP A' =
+			
+			VAR PilotoA =
+			    SELECTEDVALUE(Seletor_Piloto_A[PilotoID])
+			RETURN
+			    IF(
+			        NOT ISBLANK(PilotoA)
+			            && HASONEVALUE(Temporadas[Ano])
+			            && HASONEVALUE(Corridas[CorridaID]),
+			        CALCULATE(
+			            MIN(Tempos_de_Volta[Tempo da Volta em Segundos]),
+			            REMOVEFILTERS(Pilotos),
+			            TREATAS({PilotoA}, Pilotos[PilotoID]),
+			            Tempos_de_Volta[Tempo da Volta em Segundos] > 0
+			        )
+			    )
+		lineageTag: c19cc7a3-8bc5-4fdd-b913-f8a4dbac4663
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Melhor Volta no GP B' =
+			
+			VAR PilotoB =
+			    SELECTEDVALUE(Seletor_Piloto_B[PilotoID])
+			RETURN
+			    IF(
+			        NOT ISBLANK(PilotoB)
+			            && HASONEVALUE(Temporadas[Ano])
+			            && HASONEVALUE(Corridas[CorridaID]),
+			        CALCULATE(
+			            MIN(Tempos_de_Volta[Tempo da Volta em Segundos]),
+			            REMOVEFILTERS(Pilotos),
+			            TREATAS({PilotoB}, Pilotos[PilotoID]),
+			            Tempos_de_Volta[Tempo da Volta em Segundos] > 0
+			        )
+			    )
+		lineageTag: 383896a6-e0b0-4408-b73b-50e41847fdb3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Diferença de Melhor Volta' =
+			
+			VAR TempoA = [Melhor Volta no GP A]
+			VAR TempoB = [Melhor Volta no GP B]
+			RETURN
+			    IF(
+			        NOT ISBLANK(TempoA)
+			            && NOT ISBLANK(TempoB),
+			        ROUND(TempoA - TempoB, 3)
+			    )
+		lineageTag: 7007fb53-1c4a-494a-a126-da9bab4b893b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Melhor Volta A Formatada' =
+			
+			VAR Tempo = [Melhor Volta no GP A]
+			VAR TotalMs = ROUND(Tempo * 1000, 0)
+			VAR Minutos = QUOTIENT(TotalMs, 60000)
+			VAR Segundos = QUOTIENT(MOD(TotalMs, 60000), 1000)
+			VAR Milesimos = MOD(TotalMs, 1000)
+			RETURN
+			    IF(
+			        NOT ISBLANK(Tempo),
+			        FORMAT(Minutos, "0") & ":" &
+			        FORMAT(Segundos, "00") & "." &
+			        FORMAT(Milesimos, "000")
+			    )
+		lineageTag: 03fa08c3-f625-46f2-a1c1-e06d3932b5a4
+
+	measure 'Melhor Volta B Formatada' =
+			
+			VAR Tempo = [Melhor Volta no GP B]
+			VAR TotalMs = ROUND(Tempo * 1000, 0)
+			VAR Minutos = QUOTIENT(TotalMs, 60000)
+			VAR Segundos = QUOTIENT(MOD(TotalMs, 60000), 1000)
+			VAR Milesimos = MOD(TotalMs, 1000)
+			RETURN
+			    IF(
+			        NOT ISBLANK(Tempo),
+			        FORMAT(Minutos, "0") & ":" &
+			        FORMAT(Segundos, "00") & "." &
+			        FORMAT(Milesimos, "000")
+			    )
+		lineageTag: 5cfe2775-4e6a-4959-9a10-ee3610d8d703
+
+	measure 'Melhor Volta A Exibição' =
+			
+			IF(
+			    HASONEVALUE(Corridas[CorridaID])
+			        && HASONEVALUE(Temporadas[Ano])
+			        && HASONEVALUE(Seletor_Piloto_A[PilotoID]),
+			    COALESCE([Melhor Volta A Formatada], "—")
+			)
+		lineageTag: b9385dfd-62fb-4d65-8efc-318c4ed07882
+
+	measure 'Melhor Volta B Exibição' =
+			
+			IF(
+			    HASONEVALUE(Corridas[CorridaID])
+			        && HASONEVALUE(Temporadas[Ano])
+			        && HASONEVALUE(Seletor_Piloto_B[PilotoID]),
+			    COALESCE([Melhor Volta B Formatada], "—")
+			)
+		lineageTag: f5f43720-2ed4-45f7-9fb7-04feb8b0e82a
+
+	measure 'Diferença de Tempo Exibição' =
+			
+			VAR Valor = [Diferença de Melhor Volta]
+			RETURN
+			    IF(
+			        HASONEVALUE(Corridas[CorridaID])
+			            && HASONEVALUE(Temporadas[Ano])
+			            && HASONEVALUE(Seletor_Piloto_A[PilotoID])
+			            && HASONEVALUE(Seletor_Piloto_B[PilotoID]),
+			        IF(
+			            ISBLANK(Valor),
+			            "—",
+			            FORMAT(Valor, "+0.000;-0.000;0.000", "pt-BR")
+			        )
+			    )
+		lineageTag: 1a8a1099-1994-4244-94ef-278d9f0906a4
+
+	measure 'Tempo de Volta no GP (s)' =
+			
+			IF(
+			    HASONEVALUE(Corridas[CorridaID]),
+			    CALCULATE(
+			        MIN(Tempos_de_Volta[Tempo da Volta em Segundos]),
+			        KEEPFILTERS(Tempos_de_Volta[Tempo da Volta em Segundos] > 0)
+			    )
+			)
+		lineageTag: 777e93ed-28f8-4e7b-855e-0a8fd992551f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tempo de Volta Formatado' =
+			
+			VAR TempoSegundos = [Tempo de Volta no GP (s)]
+			RETURN
+			    IF(
+			        NOT ISBLANK(TempoSegundos),
+			        VAR TempoMs = ROUND(TempoSegundos * 1000, 0)
+			        VAR Minutos = QUOTIENT(TempoMs, 60000)
+			        VAR Segundos = QUOTIENT(MOD(TempoMs, 60000), 1000)
+			        VAR Milissegundos = MOD(TempoMs, 1000)
+			        RETURN
+			            FORMAT(Minutos, "0") & ":" &
+			            FORMAT(Segundos, "00") & "." &
+			            FORMAT(Milissegundos, "000")
+			    )
+		lineageTag: 4f096915-a4c5-4e3f-ab61-fcac0677b655
+
+	measure 'Diferença para a Melhor Volta do GP (s)' =
+			
+			VAR MelhorVoltaPiloto = [Tempo de Volta no GP (s)]
+			VAR MelhorVoltaGP =
+			    CALCULATE(
+			        [Tempo de Volta no GP (s)],
+			        REMOVEFILTERS(Pilotos)
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(MelhorVoltaPiloto) && NOT ISBLANK(MelhorVoltaGP),
+			        ROUND(MelhorVoltaPiloto - MelhorVoltaGP, 3)
+			    )
+		lineageTag: 827c4cea-9cb4-4e25-8127-8a88c0bcc805
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Medida
+		lineageTag: e9abe433-8a8e-4723-8220-5ac7a2598c09
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure 'Voltas Analisadas no GP' =
+			
+			IF(
+			    HASONEVALUE(Corridas[CorridaID]),
+			    CALCULATE(
+			        COUNTROWS(Tempos_de_Volta),
+			        KEEPFILTERS(Tempos_de_Volta[Volta da Corrida] > 1),
+			        KEEPFILTERS(Tempos_de_Volta[Tempo da Volta em Segundos] > 0)
+			    )
+			)
+		formatString: 0
+		lineageTag: daf3ca70-8c9b-46c2-8a10-a6f8839e14a1
+
+	measure 'Tempo Mediano de Volta (s)' =
+			
+			IF(
+			    [Voltas Analisadas no GP] >= 10,
+			    CALCULATE(
+			        MEDIAN(Tempos_de_Volta[Tempo da Volta em Segundos]),
+			        KEEPFILTERS(Tempos_de_Volta[Volta da Corrida] > 1),
+			        KEEPFILTERS(Tempos_de_Volta[Tempo da Volta em Segundos] > 0)
+			    )
+			)
+		lineageTag: 44e254e8-1bea-445e-99b1-c6815bd48349
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Variação dos Tempos de Volta (s)' =
+			
+			IF(
+			    [Voltas Analisadas no GP] >= 10,
+			    CALCULATE(
+			        PERCENTILE.INC(Tempos_de_Volta[Tempo da Volta em Segundos], 0.75)
+			            - PERCENTILE.INC(Tempos_de_Volta[Tempo da Volta em Segundos], 0.25),
+			        KEEPFILTERS(Tempos_de_Volta[Volta da Corrida] > 1),
+			        KEEPFILTERS(Tempos_de_Volta[Tempo da Volta em Segundos] > 0)
+			    )
+			)
+		lineageTag: 1f82ac94-37ee-4403-b8b1-5175b1834990
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CorridaID
+		dataType: int64
+		formatString: 0
+		lineageTag: e7eb9299-d674-4fdc-a2ca-3c24a03ea247
+		summarizeBy: none
+		sourceColumn: CorridaID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PilotoID
+		dataType: int64
+		formatString: 0
+		lineageTag: 55a89b12-0678-478c-a582-755a04318081
+		summarizeBy: none
+		sourceColumn: PilotoID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Volta da Corrida'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9bdf4bff-c0dc-434a-a481-59d072058901
+		summarizeBy: sum
+		sourceColumn: Volta da Corrida
+
+		annotation SummarizationSetBy = Automatic
+
+	column Posição
+		dataType: int64
+		formatString: 0
+		lineageTag: ca368a36-6c54-496f-be58-94f5f3d0989e
+		summarizeBy: sum
+		sourceColumn: Posição
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tempo
+		dataType: string
+		lineageTag: 7c3b4aae-20be-4c6a-8c38-b87245e318c3
+		summarizeBy: none
+		sourceColumn: Tempo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Milisegundos
+		dataType: int64
+		formatString: 0
+		lineageTag: ab2b586b-d08d-4043-971a-720bd80092c6
+		summarizeBy: sum
+		sourceColumn: Milisegundos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tempo da Volta em Segundos'
+		dataType: double
+		lineageTag: 5697d3bf-76ba-4b5e-bd3e-5a58c276cdc5
+		summarizeBy: sum
+		sourceColumn: Tempo da Volta em Segundos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Tempos_de_Volta = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\leona\OneDrive\Área de Trabalho\Datasets Kaggle\Dataset F1\lap_times.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"raceId", Int64.Type}, {"driverId", type text}, {"lap", Int64.Type}, {"position", Int64.Type}, {"time", type text}, {"milliseconds", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"raceId", "CorridaID"}, {"driverId", "PilotoID"}, {"lap", "Volta da Corrida"}, {"position", "Posição"}, {"time", "Tempo"}, {"milliseconds", "Milisegundos"}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"PilotoID", Int64.Type}, {"Milisegundos", Int64.Type}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Tipo Alterado1", "Tempo da Volta em Segundos", each [Milisegundos] / 1000),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Personalização Adicionada",{"CorridaID", "PilotoID", "Volta da Corrida", "Posição", "Tempo", "Tempo da Volta em Segundos", "Milisegundos"}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Colunas Reordenadas",{{"Tempo da Volta em Segundos", type number}})
+				in
+				    #"Tipo Alterado2"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

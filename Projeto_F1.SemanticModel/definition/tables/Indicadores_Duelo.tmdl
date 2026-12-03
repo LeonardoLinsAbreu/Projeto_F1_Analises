@@ -1,0 +1,337 @@
+table Indicadores_Duelo
+	lineageTag: c87e2699-7b3e-4bff-82e3-490be3756b7a
+
+	measure 'Indicador do Piloto A' =
+			
+			VAR PilotoA =
+			    SELECTEDVALUE(Seletor_Piloto_A[PilotoID])
+			VAR PilotoB =
+			    SELECTEDVALUE(Seletor_Piloto_B[PilotoID])
+			VAR PodeComparar =
+			    HASONEVALUE(Temporadas[Ano])
+			        && NOT ISBLANK(PilotoA)
+			        && NOT ISBLANK(PilotoB)
+			        && PilotoA <> PilotoB
+			RETURN
+			    SWITCH(
+			        SELECTEDVALUE(Indicadores_Duelo[Indicador]),
+			        "Vitórias em GPs", [Vitórias em GPs A],
+			        "Pódios em GPs", [Pódios em GPs A],
+			        "GPs à frente",
+			            IF(
+			                PodeComparar,
+			                COALESCE(
+			                    COUNTROWS(
+			                        FILTER(
+			                            VALUES(Corridas[CorridaID]),
+			                            VAR OrdemA = [Ordem Final no GP A]
+			                            VAR OrdemB = [Ordem Final no GP B]
+			                            RETURN
+			                                NOT ISBLANK(OrdemA)
+			                                    && NOT ISBLANK(OrdemB)
+			                                    && OrdemA < OrdemB
+			                        )
+			                    ),
+			                    0
+			                )
+			            )
+			    )
+		formatString: 0
+		lineageTag: 301cdc50-5761-4461-9d67-f588efc49790
+
+	measure 'Indicador do Piloto B' =
+			
+			VAR PilotoA =
+			    SELECTEDVALUE(Seletor_Piloto_A[PilotoID])
+			VAR PilotoB =
+			    SELECTEDVALUE(Seletor_Piloto_B[PilotoID])
+			VAR PodeComparar =
+			    HASONEVALUE(Temporadas[Ano])
+			        && NOT ISBLANK(PilotoA)
+			        && NOT ISBLANK(PilotoB)
+			        && PilotoA <> PilotoB
+			RETURN
+			    SWITCH(
+			        SELECTEDVALUE(Indicadores_Duelo[Indicador]),
+			        "Vitórias em GPs", [Vitórias em GPs B],
+			        "Pódios em GPs", [Pódios em GPs B],
+			        "GPs à frente",
+			            IF(
+			                PodeComparar,
+			                COALESCE(
+			                    COUNTROWS(
+			                        FILTER(
+			                            VALUES(Corridas[CorridaID]),
+			                            VAR OrdemA = [Ordem Final no GP A]
+			                            VAR OrdemB = [Ordem Final no GP B]
+			                            RETURN
+			                                NOT ISBLANK(OrdemA)
+			                                    && NOT ISBLANK(OrdemB)
+			                                    && OrdemB < OrdemA
+			                        )
+			                    ),
+			                    0
+			                )
+			            )
+			    )
+		formatString: 0
+		lineageTag: 9ee74948-30bc-4034-bd31-66749f4819d7
+
+	measure 'Ordem Final no GP A' =
+			
+			VAR PilotoA =
+			    SELECTEDVALUE(Seletor_Piloto_A[PilotoID])
+			RETURN
+			    IF(
+			        NOT ISBLANK(PilotoA)
+			            && HASONEVALUE(Temporadas[Ano])
+			            && HASONEVALUE(Corridas[CorridaID]),
+			        CALCULATE(
+			            SELECTEDVALUE(Resultados[Ordem de Posição]),
+			            REMOVEFILTERS(Pilotos),
+			            TREATAS({PilotoA}, Pilotos[PilotoID])
+			        )
+			    )
+		formatString: 0
+		lineageTag: e2d4a2ee-ad47-4801-ad43-97d2ed711441
+
+	measure 'Ordem Final no GP B' =
+			
+			VAR PilotoB =
+			    SELECTEDVALUE(Seletor_Piloto_B[PilotoID])
+			RETURN
+			    IF(
+			        NOT ISBLANK(PilotoB)
+			            && HASONEVALUE(Temporadas[Ano])
+			            && HASONEVALUE(Corridas[CorridaID]),
+			        CALCULATE(
+			            SELECTEDVALUE(Resultados[Ordem de Posição]),
+			            REMOVEFILTERS(Pilotos),
+			            TREATAS({PilotoB}, Pilotos[PilotoID])
+			        )
+			    )
+		formatString: 0
+		lineageTag: 75d6d5de-734e-4003-9813-2db05b760755
+
+	measure 'Status no GP A' =
+			
+			VAR PilotoA =
+			    SELECTEDVALUE(Seletor_Piloto_A[PilotoID])
+			VAR CodigoStatus =
+			    CALCULATE(
+			        SELECTEDVALUE(Resultados[StatusID]),
+			        REMOVEFILTERS(Pilotos),
+			        TREATAS({PilotoA}, Pilotos[PilotoID])
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(PilotoA)
+			            && HASONEVALUE(Temporadas[Ano])
+			            && HASONEVALUE(Corridas[CorridaID])
+			            && NOT ISBLANK(CodigoStatus),
+			        LOOKUPVALUE(
+			            'Status'[Status],
+			            'Status'[StatusID], CodigoStatus
+			        )
+			    )
+		lineageTag: b12323b9-fd98-4b4e-9e93-8ed48ebc7e94
+
+	measure 'Status no GP B' =
+			
+			VAR PilotoB =
+			    SELECTEDVALUE(Seletor_Piloto_B[PilotoID])
+			VAR CodigoStatus =
+			    CALCULATE(
+			        SELECTEDVALUE(Resultados[StatusID]),
+			        REMOVEFILTERS(Pilotos),
+			        TREATAS({PilotoB}, Pilotos[PilotoID])
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(PilotoB)
+			            && HASONEVALUE(Temporadas[Ano])
+			            && HASONEVALUE(Corridas[CorridaID])
+			            && NOT ISBLANK(CodigoStatus),
+			        LOOKUPVALUE(
+			            'Status'[Status],
+			            'Status'[StatusID], CodigoStatus
+			        )
+			    )
+		lineageTag: 99ab5e20-24be-435c-9bb7-6e043b1a9c5e
+
+	measure 'À Frente no GP' =
+			
+			VAR PilotoA =
+			    SELECTEDVALUE(Seletor_Piloto_A[PilotoID])
+			VAR PilotoB =
+			    SELECTEDVALUE(Seletor_Piloto_B[PilotoID])
+			VAR NomeA =
+			    SELECTEDVALUE(Seletor_Piloto_A[Piloto])
+			VAR NomeB =
+			    SELECTEDVALUE(Seletor_Piloto_B[Piloto])
+			VAR OrdemA =
+			    [Ordem Final no GP A]
+			VAR OrdemB =
+			    [Ordem Final no GP B]
+			VAR ContextoValido =
+			    HASONEVALUE(Temporadas[Ano])
+			        && HASONEVALUE(Corridas[CorridaID])
+			        && NOT ISBLANK(PilotoA)
+			        && NOT ISBLANK(PilotoB)
+			        && PilotoA <> PilotoB
+			RETURN
+			    IF(
+			        NOT ContextoValido,
+			        BLANK(),
+			        SWITCH(
+			            TRUE(),
+			            ISBLANK(OrdemA) && ISBLANK(OrdemB), BLANK(),
+			            ISBLANK(OrdemA) || ISBLANK(OrdemB), "Sem comparação",
+			            OrdemA < OrdemB, NomeA,
+			            OrdemB < OrdemA, NomeB,
+			            "Empate"
+			        )
+			    )
+		lineageTag: e7bce097-3ae5-4549-8533-6223f59651d7
+
+	measure 'GPs Comparáveis no Duelo' =
+			
+			VAR PilotoA =
+			    SELECTEDVALUE(Seletor_Piloto_A[PilotoID])
+			VAR PilotoB =
+			    SELECTEDVALUE(Seletor_Piloto_B[PilotoID])
+			VAR PodeComparar =
+			    HASONEVALUE(Temporadas[Ano])
+			        && NOT ISBLANK(PilotoA)
+			        && NOT ISBLANK(PilotoB)
+			        && PilotoA <> PilotoB
+			RETURN
+			    IF(
+			        PodeComparar,
+			        COALESCE(
+			            COUNTROWS(
+			                FILTER(
+			                    VALUES(Corridas[CorridaID]),
+			                    VAR OrdemA = [Ordem Final no GP A]
+			                    VAR OrdemB = [Ordem Final no GP B]
+			                    RETURN
+			                        NOT ISBLANK(OrdemA)
+			                            && NOT ISBLANK(OrdemB)
+			                )
+			            ),
+			            0
+			        )
+			    )
+		formatString: 0
+		lineageTag: 83ad5270-f5ab-4115-8fad-135e83759ab4
+
+	measure 'Mostrar Piloto do Duelo' =
+			
+			VAR Atual = SELECTEDVALUE(Pilotos[PilotoID])
+			VAR PilotoA = SELECTEDVALUE(Seletor_Piloto_A[PilotoID])
+			VAR PilotoB = SELECTEDVALUE(Seletor_Piloto_B[PilotoID])
+			RETURN
+			    IF(
+			        NOT ISBLANK(Atual)
+			            && Atual IN {PilotoA, PilotoB},
+			        1,
+			        0
+			    )
+		formatString: 0
+		lineageTag: 50c363cd-64ce-4294-b0a2-94286714df4a
+
+	measure 'Indicador do Duelo por Piloto' =
+			
+			VAR PilotoAtual =
+			    SELECTEDVALUE(Pilotos[PilotoID])
+			VAR PilotoA =
+			    SELECTEDVALUE(Seletor_Piloto_A[PilotoID])
+			VAR PilotoB =
+			    SELECTEDVALUE(Seletor_Piloto_B[PilotoID])
+			VAR Indicador =
+			    SELECTEDVALUE(Indicadores_Duelo[Indicador])
+			VAR PodeExibir =
+			    HASONEVALUE(Temporadas[Ano])
+			        && NOT ISBLANK(PilotoAtual)
+			        && (PilotoAtual = PilotoA || PilotoAtual = PilotoB)
+			        && (
+			            COUNTROWS(Resultados) > 0
+			                || COUNTROWS(Resultados_Sprint) > 0
+			        )
+			RETURN
+			    IF(
+			        PodeExibir,
+			        SWITCH(
+			            Indicador,
+			            "Vitórias em Sprints",
+			                COALESCE(
+			                    CALCULATE(
+			                        DISTINCTCOUNT(Resultados_Sprint[CorridaID]),
+			                        Resultados_Sprint[Posição] = 1
+			                    ),
+			                    0
+			                ),
+			            "Pódios em Sprints",
+			                COALESCE(
+			                    CALCULATE(
+			                        DISTINCTCOUNT(Resultados_Sprint[CorridaID]),
+			                        Resultados_Sprint[Posição] >= 1,
+			                        Resultados_Sprint[Posição] <= 3
+			                    ),
+			                    0
+			                ),
+			            SWITCH(
+			                PilotoAtual,
+			                PilotoA, [Indicador do Piloto A],
+			                PilotoB, [Indicador do Piloto B],
+			                BLANK()
+			            )
+			        )
+			    )
+		formatString: 0
+		lineageTag: 53d91ab4-81cf-4db1-9bbf-b0ae08955fbd
+
+	measure 'Evolução de Pontos por Piloto' =
+			
+			VAR Atual = SELECTEDVALUE(Pilotos[PilotoID])
+			VAR PilotoA = SELECTEDVALUE(Seletor_Piloto_A[PilotoID])
+			VAR PilotoB = SELECTEDVALUE(Seletor_Piloto_B[PilotoID])
+			RETURN
+			    IF(
+			        NOT ISBLANK(Atual),
+			        SWITCH(
+			            Atual,
+			            PilotoA, [Evolução de Pontos A],
+			            PilotoB, [Evolução de Pontos B],
+			            BLANK()
+			        )
+			    )
+		lineageTag: aa47536c-26e1-440e-822c-602573be7bb9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Indicador
+		lineageTag: 1912179b-f2fa-4350-9f68-a791936ab4f4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Indicador]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Indicadores_Duelo = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Indicador", STRING,
+				    {
+				        {"Vitórias em GPs"},
+				        {"Pódios em GPs"},
+				        {"GPs à frente"},
+				        {"Vitórias em Sprints"},
+				        {"Pódios em Sprints"}
+				    }
+				)
+
+	annotation PBI_Id = 12f36d0a21f64597867e9f5871bb9dba
+

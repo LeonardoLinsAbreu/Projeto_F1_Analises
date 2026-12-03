@@ -1,0 +1,119 @@
+relationship AutoDetected_5538668c-2f1c-45c7-99d2-22ed1feab064
+	fromColumn: Resultados_Construtores.ConstrutorID
+	toColumn: Construtores.ConstrutorID
+
+relationship 9f41de6e-7b9a-4fa6-bb53-ac69869eb63e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Pilotos.'Data de Nascimento'
+	toColumn: LocalDateTable_4506f58b-4d06-439d-a5ca-51a820ba4705.Date
+
+relationship AutoDetected_69f42177-91f0-491e-8726-9caa77ba469a
+	fromColumn: Classificação_Pilotos.PilotoID
+	toColumn: Pilotos.PilotoID
+
+relationship AutoDetected_a4d349fa-0d95-4772-b37a-1512c92a271b
+	fromColumn: Classificação.ConstrutorID
+	toColumn: Construtores.ConstrutorID
+
+relationship AutoDetected_06215975-2033-4030-83b5-fe7f3c332459
+	fromColumn: Classificação.PilotoID
+	toColumn: Pilotos.PilotoID
+
+relationship bf56acf3-b1b4-486a-9563-5739a5be56f1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Corridas.'Data da Corrida'
+	toColumn: LocalDateTable_02e9a28c-ecd9-4dcd-9a77-b4e19aa61f8c.Date
+
+relationship AutoDetected_f45b1a62-63dc-4431-a88f-9560ebc81a0d
+	fromColumn: Resultados_Construtores.CorridaID
+	toColumn: Corridas.CorridaID
+
+relationship AutoDetected_debc4baa-fef3-460c-99c8-b332a00b7717
+	fromColumn: Classificação_Pilotos.CorridaID
+	toColumn: Corridas.CorridaID
+
+relationship AutoDetected_0990996b-d095-4f3b-a891-14b37d83de8f
+	fromColumn: Classificação.CorridaID
+	toColumn: Corridas.CorridaID
+
+relationship AutoDetected_aaa0ef13-208f-4cd3-9114-f4eb89c8caed
+	fromColumn: Resultados.CorridaID
+	toColumn: Corridas.CorridaID
+
+relationship AutoDetected_f8c88ad8-ae3f-4e66-98a0-1d84c002b09f
+	fromColumn: Resultados.ConstrutorID
+	toColumn: Construtores.ConstrutorID
+
+relationship AutoDetected_09728b51-dc50-4f36-961b-74c967a4b143
+	fromColumn: Resultados.PilotoID
+	toColumn: Pilotos.PilotoID
+
+relationship AutoDetected_2312db40-e96f-42f5-b326-707daa299e4c
+	fromColumn: Resultados_Sprint.CorridaID
+	toColumn: Corridas.CorridaID
+
+relationship AutoDetected_eb3c0b17-51a0-4412-9ae5-cb07f0cf9f97
+	fromColumn: Resultados_Sprint.ConstrutorID
+	toColumn: Construtores.ConstrutorID
+
+relationship AutoDetected_40903c78-8675-4dd1-8093-7e5028ed67df
+	fromColumn: Resultados_Sprint.PilotoID
+	toColumn: Pilotos.PilotoID
+
+relationship AutoDetected_6402515f-da83-4698-9147-e9635fdb7a64
+	fromColumn: Resultados.StatusID
+	toColumn: Status.StatusID
+
+relationship AutoDetected_b9379fbb-8d26-4987-a3d5-b018abbac806
+	fromColumn: Resultados_Sprint.StatusID
+	toColumn: Status.StatusID
+
+relationship 64c5034f-67d0-4be2-9189-0949b675be59
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Corridas.Data_Treino_Livre_1
+	toColumn: LocalDateTable_77d38052-64d4-454f-9085-39954a63568e.Date
+
+relationship 42034acf-9823-47df-af02-e9c2877abef6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Corridas.Data_Treino_Livre_2
+	toColumn: LocalDateTable_b3480d27-32a9-489d-98f0-4387a52b8093.Date
+
+relationship da38bfaa-94ee-4e3c-b3b8-42812ed6f5a0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Corridas.Data_Treino_Livre_3
+	toColumn: LocalDateTable_3022b77a-b34e-42ca-9843-5c42bd27da36.Date
+
+relationship a35f8d5e-344a-4465-8853-d295426d19bd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Corridas.'Data da Classificação'
+	toColumn: LocalDateTable_c42083b5-ba1c-4a74-ab5e-a76c7775a83b.Date
+
+relationship 598f3f39-62e8-49e1-addc-254a486121b5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Corridas.'Data da Sprint'
+	toColumn: LocalDateTable_0849a7f4-0353-490f-a278-e30d4066075e.Date
+
+relationship 58249dd0-88ee-c641-440d-632e0ca6b75b
+	fromColumn: Corridas.CircuitoID
+	toColumn: Circuitos.CircuitoID
+
+relationship 9890ea36-9680-a2ac-f3c9-c06ed661ab6e
+	fromColumn: Corridas.'Ano da Corrida'
+	toColumn: Temporadas.Ano
+
+relationship b210ab93-fe89-1bfb-f428-1af1fe959f38
+	fromColumn: Tempos_de_Volta.CorridaID
+	toColumn: Corridas.CorridaID
+
+relationship 4d18963d-84ee-08ce-6a4d-0e356b2e8f2b
+	fromColumn: Tempos_de_Volta.PilotoID
+	toColumn: Pilotos.PilotoID
+
+relationship 950fee09-810d-ee10-47d2-37fc4d2d8dea
+	fromColumn: Classificação_Construtores.CorridaID
+	toColumn: Corridas.CorridaID
+
+relationship 7f24e1ba-c505-d186-63bb-fdf3fa11a135
+	fromColumn: Classificação_Construtores.ConstrutorID
+	toColumn: Construtores.ConstrutorID
+

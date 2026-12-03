@@ -1,0 +1,267 @@
+table Resultados_Sprint
+	lineageTag: 2f883791-7ebc-479b-8ad0-abc004aacfc6
+
+	measure 'Ordem Final na Sprint' =
+			
+			VAR CorridaAtual =
+			    SELECTEDVALUE(Corridas[CorridaID])
+			VAR PilotoAtual =
+			    SELECTEDVALUE(Resultados[PilotoID])
+			RETURN
+			    IF(
+			        NOT ISBLANK(CorridaAtual)
+			            && NOT ISBLANK(PilotoAtual),
+			        CALCULATE(
+			            SELECTEDVALUE(
+			                Resultados_Sprint[Ordem de Posição]
+			            ),
+			            REMOVEFILTERS(Resultados_Sprint),
+			            Resultados_Sprint[CorridaID] = CorridaAtual,
+			            Resultados_Sprint[PilotoID] = PilotoAtual
+			        )
+			    )
+		formatString: 0
+		lineageTag: 93c17fe3-22ac-4afa-9213-dcb5bbf73230
+
+	measure 'Sprints com Registro do Piloto' =
+			
+			IF(
+			    HASONEVALUE(Pilotos[PilotoID]),
+			    DISTINCTCOUNT(Resultados_Sprint[CorridaID])
+			)
+		formatString: 0
+		lineageTag: 87c3a803-b116-4211-94e2-c9ccf532cb20
+
+	measure 'Vitórias em Sprints do Piloto' = ```
+			
+			IF(
+			    [Sprints com Registro do Piloto] > 0,
+			    COALESCE(
+			        CALCULATE(
+			            DISTINCTCOUNT(Resultados_Sprint[CorridaID]),
+			            Resultados_Sprint[Posição] = 1
+			        ),
+			        0
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 80be878e-67bf-434e-8cd0-7d0d995ace8a
+
+	measure 'Pódios em Sprints do Piloto' =
+			
+			IF(
+			    [Sprints com Registro do Piloto] > 0,
+			    COALESCE(
+			        CALCULATE(
+			            DISTINCTCOUNT(Resultados_Sprint[CorridaID]),
+			            Resultados_Sprint[Posição] >= 1,
+			            Resultados_Sprint[Posição] <= 3
+			        ),
+			        0
+			    )
+			)
+		formatString: 0
+		lineageTag: 5a48445b-6600-4abc-8be5-0c0ec5490c57
+
+	measure 'Aviso de Sprints do Piloto' =
+			
+			VAR PilotoSelecionado = HASONEVALUE(Pilotos[PilotoID])
+			VAR SprintsRegistradas = COALESCE([Sprints com Registro do Piloto], 0)
+			RETURN
+			    IF(
+			        PilotoSelecionado && SprintsRegistradas = 0,
+			        "Sem registros de sprint para este piloto",
+			        UNICHAR(8203)
+			    )
+		lineageTag: 25b25c82-504e-49a6-aa55-50d992a73992
+
+	measure 'Vitórias em Sprints Exibição' =
+			
+			IF(
+			    [GPs com Registro do Piloto] > 0,
+			    IF(
+			        [Sprints com Registro do Piloto] > 0,
+			        FORMAT(COALESCE([Vitórias em Sprints do Piloto], 0), "0"),
+			        "—"
+			    )
+			)
+		lineageTag: 817f5b91-e020-4ac0-bde0-335f2083191c
+
+	measure 'Pódios em Sprints Exibição' =
+			
+			IF(
+			    [GPs com Registro do Piloto] > 0,
+			    IF(
+			        [Sprints com Registro do Piloto] > 0,
+			        FORMAT(COALESCE([Pódios em Sprints do Piloto], 0), "0"),
+			        "—"
+			    )
+			)
+		lineageTag: 00a87992-1249-4894-8231-11a8f73bf0c5
+
+	column ResultadoID
+		dataType: int64
+		formatString: 0
+		lineageTag: c9c869e6-b1cf-4c57-bc22-21e1f954e6ed
+		summarizeBy: count
+		sourceColumn: ResultadoID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CorridaID
+		dataType: int64
+		formatString: 0
+		lineageTag: f864ae2a-9a07-4fe1-bd9a-858e707a4eb9
+		summarizeBy: none
+		sourceColumn: CorridaID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PilotoID
+		dataType: int64
+		formatString: 0
+		lineageTag: b39d5dbc-496b-42c9-8a15-4776b6bd008d
+		summarizeBy: none
+		sourceColumn: PilotoID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConstrutorID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f6ecbf4-3109-48c9-be03-1a1d4169711c
+		summarizeBy: none
+		sourceColumn: ConstrutorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Número do Piloto'
+		dataType: int64
+		formatString: 0
+		lineageTag: defbafab-38b4-4789-a265-659d9ec7e6fb
+		summarizeBy: sum
+		sourceColumn: Número do Piloto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grid
+		dataType: int64
+		formatString: 0
+		lineageTag: 494a85f4-99ef-4554-a1ca-05a5f8ae44dc
+		summarizeBy: sum
+		sourceColumn: Grid
+
+		annotation SummarizationSetBy = Automatic
+
+	column Posição
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e9bf65b-3c8f-4109-a8ce-ce165b1b2feb
+		summarizeBy: sum
+		sourceColumn: Posição
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Posição em Texto'
+		dataType: string
+		lineageTag: d879d9f1-7ac5-4339-9950-ef79e5227d2e
+		summarizeBy: none
+		sourceColumn: Posição em Texto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ordem de Posição'
+		dataType: int64
+		formatString: 0
+		lineageTag: 152feea3-1081-437d-b891-cf477d9e8f39
+		summarizeBy: sum
+		sourceColumn: Ordem de Posição
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pontos
+		dataType: double
+		formatString: 0
+		lineageTag: 3d3c2e4f-f707-45c8-89a2-6c3864f2e662
+		summarizeBy: sum
+		sourceColumn: Pontos
+
+		annotation SummarizationSetBy = Automatic
+
+	column Voltas
+		dataType: int64
+		formatString: 0
+		lineageTag: c4b6aa50-67a5-4551-aded-44d8ffc20b7b
+		summarizeBy: sum
+		sourceColumn: Voltas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tempo
+		dataType: string
+		lineageTag: abba7262-116f-4961-900b-11c316f4d5ba
+		summarizeBy: none
+		sourceColumn: Tempo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Milisegundos
+		dataType: int64
+		formatString: 0
+		lineageTag: 75a5f2c5-ba45-4655-a0b8-04e8f5975f05
+		summarizeBy: sum
+		sourceColumn: Milisegundos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Volta mais rápida'
+		dataType: int64
+		formatString: 0
+		lineageTag: 54ee27f4-f9ff-4fd3-8957-5b8ed745deef
+		summarizeBy: sum
+		sourceColumn: Volta mais rápida
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tempo mais rápido'
+		dataType: string
+		lineageTag: a5388fe5-4923-4de3-ad38-f540228828c0
+		summarizeBy: none
+		sourceColumn: Tempo mais rápido
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatusID
+		dataType: int64
+		formatString: 0
+		lineageTag: c60016ce-3d84-4fee-953b-65e7b2e18c3b
+		summarizeBy: none
+		sourceColumn: StatusID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Resultados_Sprint = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\leona\OneDrive\Área de Trabalho\Datasets Kaggle\Dataset F1\sprint_results.csv"),[Delimiter=",", Columns=16, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"resultId", Int64.Type}, {"raceId", Int64.Type}, {"driverId", Int64.Type}, {"constructorId", Int64.Type}, {"number", Int64.Type}, {"grid", Int64.Type}, {"position", type text}, {"positionText", type text}, {"positionOrder", Int64.Type}, {"points", type text}, {"laps", Int64.Type}, {"time", type text}, {"milliseconds", type text}, {"fastestLap", type text}, {"fastestLapTime", type text}, {"statusId", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"resultId", "ResultadoID"}, {"raceId", "CorridaID"}, {"driverId", "PilotoID"}, {"constructorId", "ConstrutorID"}, {"number", "Número do Piloto"}, {"grid", "Grid"}, {"position", "Posição"}, {"positionText", "Posição em Texto"}, {"positionOrder", "Ordem de Posição"}, {"points", "Pontos"}, {"laps", "Voltas"}, {"time", "Tempo"}, {"milliseconds", "Milisegundos"}, {"fastestLap", "Volta mais rápida"}, {"fastestLapTime", "Tempo mais rápido"}, {"statusId", "StatusID"}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"Milisegundos", type text}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Tipo Alterado1","\N",null,Replacer.ReplaceValue,{"Posição"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","\N",null,Replacer.ReplaceValue,{"Tempo"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1","\N",null,Replacer.ReplaceValue,{"Volta mais rápida"}),
+				    #"Valor Substituído3" = Table.ReplaceValue(#"Valor Substituído2","\N",null,Replacer.ReplaceValue,{"Tempo mais rápido"}),
+				    #"Valor Substituído4" = Table.ReplaceValue(#"Valor Substituído3","\N",null,Replacer.ReplaceValue,{"Milisegundos"}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Valor Substituído4",{{"Milisegundos", Int64.Type}, {"Posição", Int64.Type}, {"Volta mais rápida", Int64.Type}}),
+				    #"Tipo Alterado com Localidade" = Table.TransformColumnTypes(#"Tipo Alterado2", {{"Pontos", type number}}, "en-US")
+				in
+				    #"Tipo Alterado com Localidade"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,495 @@
+table Pilotos
+	lineageTag: e6cd037b-2a3b-4cf8-8fcf-f6a1eb4515d5
+
+	measure 'Pontos no Campeonato A' =
+			
+			VAR PilotoA =
+			    SELECTEDVALUE(Seletor_Piloto_A[PilotoID])
+			RETURN
+			    IF(
+			        NOT ISBLANK(PilotoA)
+			            && HASONEVALUE(Temporadas[Ano]),
+			        CALCULATE(
+			            [Pontos Finais dos Pilotos],
+			            REMOVEFILTERS(Pilotos),
+			            TREATAS({PilotoA}, Pilotos[PilotoID])
+			        )
+			    )
+		lineageTag: 8f47e87e-f5fa-417b-9433-991bb3c3a86d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pontos no Campeonato B' =
+			
+			VAR PilotoB =
+			    SELECTEDVALUE(Seletor_Piloto_B[PilotoID])
+			RETURN
+			    IF(
+			        NOT ISBLANK(PilotoB)
+			            && HASONEVALUE(Temporadas[Ano]),
+			        CALCULATE(
+			            [Pontos Finais dos Pilotos],
+			            REMOVEFILTERS(Pilotos),
+			            TREATAS({PilotoB}, Pilotos[PilotoID])
+			        )
+			    )
+		lineageTag: 38099c49-f0dc-441b-8bb4-6ac2a9e12f04
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Diferença de Pontos no Duelo' =
+			
+			VAR PontosA = [Pontos no Campeonato A]
+			VAR PontosB = [Pontos no Campeonato B]
+			RETURN
+			    IF(
+			        NOT ISBLANK(PontosA)
+			            && NOT ISBLANK(PontosB),
+			        PontosA - PontosB
+			    )
+		lineageTag: 7689d0e2-cba9-4f90-b145-9de6d6b89143
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Vitórias em GPs A' =
+			
+			IF(
+			    NOT ISBLANK([Pontos no Campeonato A]),
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS(Resultados),
+			            REMOVEFILTERS(Pilotos),
+			            TREATAS(
+			                VALUES(Seletor_Piloto_A[PilotoID]),
+			                Pilotos[PilotoID]
+			            ),
+			            Resultados[Posição] = 1
+			        ),
+			        0
+			    )
+			)
+		formatString: 0
+		lineageTag: bd73ed71-cf0c-412f-b830-45254b7932e2
+
+	measure 'Vitórias em GPs B' =
+			
+			IF(
+			    NOT ISBLANK([Pontos no Campeonato B]),
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS(Resultados),
+			            REMOVEFILTERS(Pilotos),
+			            TREATAS(
+			                VALUES(Seletor_Piloto_B[PilotoID]),
+			                Pilotos[PilotoID]
+			            ),
+			            Resultados[Posição] = 1
+			        ),
+			        0
+			    )
+			)
+		formatString: 0
+		lineageTag: affba86b-50dc-408d-94db-6b840a77834f
+
+	measure 'Pódios em GPs A' =
+			
+			IF(
+			    NOT ISBLANK([Pontos no Campeonato A]),
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS(Resultados),
+			            REMOVEFILTERS(Pilotos),
+			            TREATAS(
+			                VALUES(Seletor_Piloto_A[PilotoID]),
+			                Pilotos[PilotoID]
+			            ),
+			            Resultados[Posição] >= 1
+			                && Resultados[Posição] <= 3
+			        ),
+			        0
+			    )
+			)
+		formatString: 0
+		lineageTag: 6d92d5c4-76f1-40fd-b449-224e4868dea2
+
+	measure 'Pódios em GPs B' =
+			
+			IF(
+			    NOT ISBLANK([Pontos no Campeonato B]),
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS(Resultados),
+			            REMOVEFILTERS(Pilotos),
+			            TREATAS(
+			                VALUES(Seletor_Piloto_B[PilotoID]),
+			                Pilotos[PilotoID]
+			            ),
+			            Resultados[Posição] >= 1
+			                && Resultados[Posição] <= 3
+			        ),
+			        0
+			    )
+			)
+		formatString: 0
+		lineageTag: a0e9359c-dfbd-4421-8f71-3a27021f1226
+
+	measure 'Evolução de Pontos A' =
+			
+			IF(
+			    HASONEVALUE(Seletor_Piloto_A[PilotoID])
+			        && HASONEVALUE(Temporadas[Ano]),
+			    CALCULATE(
+			        [Pontos Acumulados no Campeonato],
+			        REMOVEFILTERS(Pilotos),
+			        TREATAS(
+			            VALUES(Seletor_Piloto_A[PilotoID]),
+			            Pilotos[PilotoID]
+			        )
+			    )
+			)
+		lineageTag: bc8eff78-d6a3-45fa-bd4f-5b0b1e60c32a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Evolução de Pontos B' =
+			
+			IF(
+			    HASONEVALUE(Seletor_Piloto_B[PilotoID])
+			        && HASONEVALUE(Temporadas[Ano]),
+			    CALCULATE(
+			        [Pontos Acumulados no Campeonato],
+			        REMOVEFILTERS(Pilotos),
+			        TREATAS(
+			            VALUES(Seletor_Piloto_B[PilotoID]),
+			            Pilotos[PilotoID]
+			        )
+			    )
+			)
+		lineageTag: 870945ef-396a-4154-8a76-952b64eb2312
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Posição por Volta no GP' =
+			
+			IF(
+			    HASONEVALUE(Temporadas[Ano])
+			        && HASONEVALUE(Corridas[CorridaID])
+			        && HASONEVALUE(Pilotos[PilotoID])
+			        && HASONEVALUE(Tempos_de_Volta[Volta da Corrida]),
+			    SELECTEDVALUE(Tempos_de_Volta[Posição])
+			)
+		formatString: 0
+		lineageTag: 127d401c-9fcc-491e-bb77-aedf5180bd05
+
+	measure 'Piloto com Voltas no GP' =
+			
+			IF(
+			    HASONEVALUE(Temporadas[Ano])
+			        && HASONEVALUE(Corridas[CorridaID])
+			        && COUNTROWS(Tempos_de_Volta) > 0,
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: 9a43074c-dbf3-4d31-8710-c23e9d6a60c6
+
+	measure 'Subtítulo das Voltas' =
+			
+			VAR GPSelecionado =
+			    HASONEVALUE(Temporadas[Ano])
+			        && HASONEVALUE(Corridas[CorridaID])
+			VAR RegistrosNoGP =
+			    CALCULATE(
+			        COUNTROWS(Tempos_de_Volta),
+			        REMOVEFILTERS(Pilotos)
+			    )
+			VAR RegistrosSelecionados =
+			    COUNTROWS(Tempos_de_Volta)
+			VAR QuantidadePilotos =
+			    DISTINCTCOUNT(Tempos_de_Volta[PilotoID])
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        NOT GPSelecionado,
+			            "Selecione um ano e um GP.",
+			        RegistrosNoGP = 0,
+			            "Sem dados de voltas deste GP na base.",
+			        RegistrosSelecionados = 0,
+			            "Selecione pilotos com voltas neste GP.",
+			        "Pilotos acompanhados: "
+			            & FORMAT(QuantidadePilotos, "0")
+			    )
+		lineageTag: 4a35e100-63ad-4b21-8393-49df1bce9913
+
+	measure 'Pontos dos Pilotos por Equipe no GP' =
+			
+			IF(
+			    HASONEVALUE(Corridas[CorridaID]),
+			    CALCULATE(
+			        SUM(Resultados[Pontos]),
+			        REMOVEFILTERS(Pilotos)
+			    )
+			)
+		lineageTag: b5018504-4a66-42e7-842c-39c9b1bb64ab
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pontos dos Pilotos por Equipe na Sprint' =
+			
+			IF(
+			    HASONEVALUE(Corridas[CorridaID]),
+			    CALCULATE(
+			        SUM(Resultados_Sprint[Pontos]),
+			        REMOVEFILTERS(Pilotos)
+			    )
+			)
+		lineageTag: 49ee518f-7dea-40d2-aaf6-555546d049a2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'GPs com Registro do Piloto' =
+			
+			IF(
+			    HASONEVALUE(Pilotos[PilotoID]),
+			    COALESCE(DISTINCTCOUNT(Resultados[CorridaID]), 0)
+			)
+		formatString: 0
+		lineageTag: 8daae9cd-b041-45a9-803a-17bb83637e91
+
+	measure 'Vitórias em GPs do Piloto' =
+			
+			IF(
+			    HASONEVALUE(Pilotos[PilotoID]),
+			    COALESCE(
+			        CALCULATE(
+			            DISTINCTCOUNT(Resultados[CorridaID]),
+			            Resultados[Posição] = 1
+			        ),
+			        0
+			    )
+			)
+		formatString: 0
+		lineageTag: 2f0a2fed-5772-4d52-b13b-a08d5b748c9f
+
+	measure 'Títulos Mundiais do Piloto' =
+			
+			IF(
+			    HASONEVALUE(Pilotos[PilotoID]),
+			    SUMX(
+			        VALUES(Temporadas[Ano]),
+			        VAR CorridaFinal =
+			            [Última Corrida da Temporada]
+			        VAR PosicaoFinal =
+			            CALCULATE(
+			                SELECTEDVALUE('Classificação_Pilotos'[Posição]),
+			                REMOVEFILTERS(Corridas),
+			                'Classificação_Pilotos'[CorridaID] = CorridaFinal
+			            )
+			        RETURN
+			            IF(
+			                NOT ISBLANK(CorridaFinal)
+			                    && PosicaoFinal = 1,
+			                1,
+			                0
+			            )
+			    )
+			)
+		formatString: 0
+		lineageTag: 6fb4fe67-e76d-4b01-8483-a0c3ffafdebd
+
+	measure 'Pódios em GPs do Piloto' =
+			
+			IF(
+			    HASONEVALUE(Pilotos[PilotoID]),
+			    COALESCE(
+			        CALCULATE(
+			            DISTINCTCOUNT(Resultados[CorridaID]),
+			            Resultados[Posição] >= 1,
+			            Resultados[Posição] <= 3
+			        ),
+			        0
+			    )
+			)
+		formatString: 0
+		lineageTag: 4e902929-8613-4c64-ba2a-fbf0a24097df
+
+	measure 'Primeiro Ano na Equipe' =
+			
+			IF(
+			    HASONEVALUE(Pilotos[PilotoID]),
+			    MINX(
+			        Resultados,
+			        RELATED(Corridas[Ano da Corrida])
+			    )
+			)
+		formatString: 0
+		lineageTag: 24d0edbb-c5e1-4a67-a13d-bcb17a0e1efa
+
+	measure 'Último Ano na Equipe' =
+			
+			IF(
+			    HASONEVALUE(Pilotos[PilotoID]),
+			    MAXX(
+			        Resultados,
+			        RELATED(Corridas[Ano da Corrida])
+			    )
+			)
+		formatString: 0
+		lineageTag: f564b835-a1f4-4a58-93ac-f7f425f70279
+
+	measure 'Pontos em Sprints do Piloto' =
+			
+			IF(
+			    HASONEVALUE(Pilotos[PilotoID]),
+			    SUM(Resultados_Sprint[Pontos])
+			)
+		lineageTag: e534bf84-2deb-46d2-adfb-478e2cec8599
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pontos Sprint Formatados' =
+			
+			VAR Valor = [Pontos em Sprints do Piloto]
+			RETURN
+			    IF(
+			        [GPs com Registro do Piloto] > 0,
+			        IF(
+			            ISBLANK(Valor),
+			            "—",
+			            FORMAT(Valor, "General Number", "pt-BR")
+			        )
+			    )
+		lineageTag: b0cbc31c-f4e6-48b0-b706-707a8c654344
+
+	measure 'Pontos dos Pilotos em GPs e Sprints' =
+			
+			IF(
+			    HASONEVALUE(Temporadas[Ano]),
+			    [Pontos em GPs] + SUM(Resultados_Sprint[Pontos])
+			)
+		lineageTag: 1cd256ee-64fb-4e24-851e-ce83b768b432
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Participação nos Pontos da Equipe' =
+			
+			VAR PontosDoPiloto = [Pontos dos Pilotos em GPs e Sprints]
+			VAR PontosDaEquipe =
+			    CALCULATE(
+			        [Pontos dos Pilotos em GPs e Sprints],
+			        REMOVEFILTERS(Pilotos)
+			    )
+			RETURN
+			    DIVIDE(PontosDoPiloto, PontosDaEquipe)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 64b94f39-935f-4ec0-9314-26e455852718
+
+	column PilotoID
+		dataType: int64
+		formatString: 0
+		lineageTag: a41c5874-65c9-4ad6-ab27-a1dafb224934
+		summarizeBy: none
+		sourceColumn: PilotoID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Piloto
+		dataType: string
+		lineageTag: 4437aeec-669e-44b9-8a4e-a853577a7fd6
+		summarizeBy: none
+		sourceColumn: Piloto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Número do Piloto'
+		dataType: string
+		lineageTag: 894ea69b-99bf-496d-b0d5-e1e4f7fb160d
+		summarizeBy: none
+		sourceColumn: Número do Piloto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código do Piloto'
+		dataType: string
+		lineageTag: 11800614-b2bb-42ff-b348-8d3ad1f38e15
+		summarizeBy: none
+		sourceColumn: Código do Piloto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primeiro Nome'
+		dataType: string
+		lineageTag: 871c7945-852e-4b94-a1bd-47a6e97b9c53
+		summarizeBy: none
+		sourceColumn: Primeiro Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Segundo Nome'
+		dataType: string
+		lineageTag: fc2feab7-bead-489e-805c-61c53d4563be
+		summarizeBy: none
+		sourceColumn: Segundo Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Nascimento'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b7755973-84cf-460a-b82a-d973b9e0c39b
+		summarizeBy: none
+		sourceColumn: Data de Nascimento
+
+		variation Variação
+			isDefault
+			relationship: 9f41de6e-7b9a-4fa6-bb53-ac69869eb63e
+			defaultHierarchy: LocalDateTable_4506f58b-4d06-439d-a5ca-51a820ba4705.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Nacionalidade
+		dataType: string
+		lineageTag: 49516da9-771f-4d1a-bff7-d8f7672f2584
+		summarizeBy: none
+		sourceColumn: Nacionalidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column URL
+		dataType: string
+		lineageTag: 14b9964e-3c43-428c-9e47-839d8a5e65c2
+		summarizeBy: none
+		sourceColumn: URL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Piloto'
+		dataType: string
+		lineageTag: a8b0d064-c8f1-4eb9-ad9b-be73bce30605
+		summarizeBy: none
+		sourceColumn: Nome do Piloto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Pilotos = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\leona\OneDrive\Área de Trabalho\Datasets Kaggle\Dataset F1\drivers.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"driverId", Int64.Type}, {"driverRef", type text}, {"number", type text}, {"code", type text}, {"forename", type text}, {"surname", type text}, {"dob", type date}, {"nationality", type text}, {"url", type text}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"driverId", "PilotoID"}, {"driverRef", "Piloto"}, {"number", "Número do Piloto"}, {"code", "Código do Piloto"}, {"forename", "Primeiro Nome"}, {"surname", "Segundo Nome"}, {"nationality", "Nacionalidade"}, {"dob", "Data de Nascimento"}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Colunas Renomeadas", "Nome do Piloto", each [Primeiro Nome] & " " & [Segundo Nome]),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Personalização Adicionada",{"PilotoID", "Piloto", "Número do Piloto", "Código do Piloto", "Primeiro Nome", "Segundo Nome", "Nome do Piloto", "Data de Nascimento", "Nacionalidade", "url"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Reordenadas",{{"Nome do Piloto", type text}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Tipo Alterado1","\N",null,Replacer.ReplaceValue,{"Número do Piloto", "Código do Piloto"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Valor Substituído",{{"url", "URL"}})
+				in
+				    #"Colunas Renomeadas1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

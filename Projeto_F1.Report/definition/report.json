@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU10",
+      "reportVersionAtImport": {
+        "visual": "2.14.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Projeto_F1___Racing_Dark9531842439138574.json",
+      "reportVersionAtImport": {
+        "visual": "2.14.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU10",
+          "path": "BaseThemes/Fluent2-CY26SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Capa_Projeto_F1.png",
+          "path": "Capa_Projeto_F1.png",
+          "type": "Image"
+        },
+        {
+          "name": "Duelo_de_pilotos_na_F_rmula_1-9960611877754556.png",
+          "path": "Duelo_de_pilotos_na_F_rmula_1-9960611877754556.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_de_an_lise_da_temporada48624688440288166.png",
+          "path": "Painel_de_an_lise_da_temporada48624688440288166.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_de_Construtores_da_F_rm23036476917754467.png",
+          "path": "Painel_de_Construtores_da_F_rm23036476917754467.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_de_tempos_de_volta-59311971207074442.png",
+          "path": "Painel_de_tempos_de_volta-59311971207074442.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_escuro_de_pilotos_da_F_13083640693241672.png",
+          "path": "Painel_escuro_de_pilotos_da_F_13083640693241672.png",
+          "type": "Image"
+        },
+        {
+          "name": "Projeto_F1___Racing_Dark9531842439138574.json",
+          "path": "Projeto_F1___Racing_Dark9531842439138574.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "Raio-X_de_corridas_da_F_rmula_3941180937295534.png",
+          "path": "Raio-X_de_corridas_da_F_rmula_3941180937295534.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

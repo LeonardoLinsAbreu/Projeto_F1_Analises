@@ -1,0 +1,92 @@
+table Classificação_Construtores
+	lineageTag: f93bdd9d-67ba-4c86-84cc-dc4b6a6e2f7d
+
+	column ClassificaçãoConstrutorID
+		dataType: int64
+		formatString: 0
+		lineageTag: 908b0724-4572-479e-aef3-018572278409
+		summarizeBy: count
+		sourceColumn: ClassificaçãoConstrutorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CorridaID
+		dataType: int64
+		formatString: 0
+		lineageTag: a6c608e4-7945-4966-a78f-37edb054f801
+		summarizeBy: none
+		sourceColumn: CorridaID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConstrutorID
+		dataType: int64
+		formatString: 0
+		lineageTag: c1f43e59-626f-4a54-8a60-3f23a10dde32
+		summarizeBy: none
+		sourceColumn: ConstrutorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pontos
+		dataType: double
+		formatString: 0
+		lineageTag: 6e230d1a-7b08-4471-846d-08a7d0ee364f
+		summarizeBy: sum
+		sourceColumn: Pontos
+
+		annotation SummarizationSetBy = Automatic
+
+	column Posição
+		dataType: int64
+		formatString: 0
+		lineageTag: fef750c4-b3f3-4a44-bb62-e6285264f394
+		summarizeBy: sum
+		sourceColumn: Posição
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Posição em Texto'
+		dataType: string
+		lineageTag: eb366836-2ad8-43b8-89f8-03e97aca147c
+		summarizeBy: none
+		sourceColumn: Posição em Texto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vitórias
+		dataType: int64
+		formatString: 0
+		lineageTag: a80dd4fc-b9e7-4b8c-8299-5c68ff32fd74
+		summarizeBy: sum
+		sourceColumn: Vitórias
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Classificação_Construtores = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\leona\OneDrive\Área de Trabalho\Datasets Kaggle\Dataset F1\constructor_standings.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(
+				    #"Cabeçalhos Promovidos",
+				    {
+				        {"constructorStandingsId", Int64.Type},
+				        {"raceId", Int64.Type},
+				        {"constructorId", Int64.Type},
+				        {"points", type number},
+				        {"position", Int64.Type},
+				        {"positionText", type text},
+				        {"wins", Int64.Type}
+				    },
+				    "en-US"
+				),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"raceId", "CorridaID"}, {"constructorId", "ConstrutorID"}, {"points", "Pontos"}, {"position", "Posição"}, {"wins", "Vitórias"}, {"positionText", "Posição em Texto"}, {"constructorStandingsId", "ClassificaçãoConstrutorID"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

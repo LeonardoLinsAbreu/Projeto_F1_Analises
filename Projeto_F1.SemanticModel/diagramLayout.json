@@ -1,0 +1,242 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 93.333333333333329,
+        "y": 213.33333333333331
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 512.99618432497937,
+            "y": 474.14862677237579
+          },
+          "nodeIndex": "Corridas",
+          "nodeLineageTag": "da56a4c4-9838-458b-b463-1fc32df26686",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 93.811083107192587,
+            "y": 957.57282808376044
+          },
+          "nodeIndex": "Pilotos",
+          "nodeLineageTag": "e6cd037b-2a3b-4cf8-8fcf-f6a1eb4515d5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1516.9005908555471,
+            "y": 439.65351643839426
+          },
+          "nodeIndex": "Circuitos",
+          "nodeLineageTag": "d8a80eef-ca9b-4d94-8ddb-79b41afa22e2",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1318.0857760407323,
+            "y": 864.05030106947163
+          },
+          "nodeIndex": "Status",
+          "nodeLineageTag": "fde5f4be-dd2a-4658-a915-4388b130d336",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1115.7384003240372,
+            "y": 213.27300610457365
+          },
+          "nodeIndex": "Resultados_Sprint",
+          "nodeLineageTag": "2f883791-7ebc-479b-8ad0-abc004aacfc6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 109.58217479691851,
+            "y": 98.536337930231412
+          },
+          "nodeIndex": "Classificação",
+          "nodeLineageTag": "ef6e89ba-c62a-4954-a572-fdec15853a4b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 508.3079982629547,
+            "y": 995.13499791987556
+          },
+          "nodeIndex": "Tempos_de_Volta",
+          "nodeLineageTag": "09dbaf10-9e46-4d7e-8057-709ccf925624",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 473.17659133501741
+          },
+          "nodeIndex": "Classificação_Pilotos",
+          "nodeLineageTag": "c1e7ef15-3c74-41d8-bf76-adf723c64be7",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1110.8265167814729,
+            "y": 598.83870162357948
+          },
+          "nodeIndex": "Classificação_Construtores",
+          "nodeLineageTag": "f93bdd9d-67ba-4c86-84cc-dc4b6a6e2f7d",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 535.41641625673412,
+            "y": 0
+          },
+          "nodeIndex": "Resultados_Construtores",
+          "nodeLineageTag": "228b16ff-1983-4f9c-9866-15c205835669",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1176.3079982629547,
+            "y": 1081.0609238458017
+          },
+          "nodeIndex": "Temporadas",
+          "nodeLineageTag": "313840c3-c32f-40f5-8876-831892e1d8e0",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 755.25981802451122,
+            "y": 259.81776352344804
+          },
+          "nodeIndex": "Construtores",
+          "nodeLineageTag": "14b59a7f-e7c2-4543-b428-3bc116ab7a16",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 808.53200221915631,
+            "y": 800.31618633201208
+          },
+          "nodeIndex": "Resultados",
+          "nodeLineageTag": "76167315-20aa-43df-b987-06b0f3da8080",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1822.0117019666582,
+            "y": 344.34196959743576
+          },
+          "nodeIndex": "Seletor_Piloto_A",
+          "nodeLineageTag": "e8c489a1-b539-455b-9838-76b57b3600af",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1822.6783686333251,
+            "y": 575.45308070854685
+          },
+          "nodeIndex": "Seletor_Piloto_B",
+          "nodeLineageTag": "9cfec7b1-1a5a-44c8-a24b-4f4fb75365ab",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2106.6783686333251,
+            "y": 528.78641404188022
+          },
+          "nodeIndex": "Indicadores_Duelo",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2390.6783686333251,
+            "y": 478.78641404188022
+          },
+          "nodeIndex": "Cores_Equipes",
+          "nodeLineageTag": "5d97f3d7-216b-41a3-9754-46434f85e964",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 90,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

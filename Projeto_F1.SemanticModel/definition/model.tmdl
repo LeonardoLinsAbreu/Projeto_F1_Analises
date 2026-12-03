@@ -1,0 +1,43 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Tempos_de_Volta","Classificação","Classificação_Pilotos","Classificação_Construtores","Resultados","Resultados_Sprint","Resultados_Construtores","Temporadas","Construtores","Corridas","Pilotos","Circuitos","Status","Cores_Equipes"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Circuitos
+ref table Resultados_Construtores
+ref table Classificação_Construtores
+ref table Construtores
+ref table Classificação_Pilotos
+ref table Pilotos
+ref table DateTableTemplate_b8209b47-545e-4b77-89e1-4d3c92487f7c
+ref table LocalDateTable_4506f58b-4d06-439d-a5ca-51a820ba4705
+ref table Tempos_de_Volta
+ref table Classificação
+ref table Corridas
+ref table LocalDateTable_02e9a28c-ecd9-4dcd-9a77-b4e19aa61f8c
+ref table Resultados
+ref table Temporadas
+ref table Resultados_Sprint
+ref table Status
+ref table LocalDateTable_77d38052-64d4-454f-9085-39954a63568e
+ref table LocalDateTable_b3480d27-32a9-489d-98f0-4387a52b8093
+ref table LocalDateTable_3022b77a-b34e-42ca-9843-5c42bd27da36
+ref table LocalDateTable_c42083b5-ba1c-4a74-ab5e-a76c7775a83b
+ref table LocalDateTable_0849a7f4-0353-490f-a278-e30d4066075e
+ref table Seletor_Piloto_A
+ref table Seletor_Piloto_B
+ref table Indicadores_Duelo
+ref table Cores_Equipes
+
+ref cultureInfo pt-BR
+

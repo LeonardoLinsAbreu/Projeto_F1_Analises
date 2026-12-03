@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "a5719588523e5cbea943",
+  "displayName": "Raio-X de Corridas",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Raio-X de corridas da Fórmula 1-6.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "Raio-X_de_corridas_da_F_rmula_3941180937295534.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fill'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "36c036af95d0ec72905a",
+      "target": "b8842550d40063bf6aea",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b8842550d40063bf6aea",
+      "target": "76e836d88f589dcf252e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "36c036af95d0ec72905a",
+      "target": "76e836d88f589dcf252e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "36c036af95d0ec72905a",
+      "target": "e3438b9662e1ba8f08f0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "36c036af95d0ec72905a",
+      "target": "fcd3fe8507a2c0c2405c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "36c036af95d0ec72905a",
+      "target": "82bdc94f9303c05b84ff",
+      "type": "NoFilter"
+    },
+    {
+      "source": "36c036af95d0ec72905a",
+      "target": "b96917de281eea2fc317",
+      "type": "NoFilter"
+    }
+  ]
+}

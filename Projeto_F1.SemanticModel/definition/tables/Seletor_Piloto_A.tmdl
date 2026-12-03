@@ -1,0 +1,32 @@
+table Seletor_Piloto_A
+	lineageTag: e8c489a1-b539-455b-9838-76b57b3600af
+
+	column PilotoID
+		formatString: 0
+		lineageTag: 53b52408-7e77-42f8-9cba-fcb747ba84d2
+		summarizeBy: count
+		isNameInferred
+		sourceColumn: [PilotoID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Piloto
+		lineageTag: 82e972cc-8415-45a7-b4b5-ee805859a5bf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Piloto]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Seletor_Piloto_A = calculated
+		mode: import
+		source =
+				
+				SELECTCOLUMNS(
+				    Pilotos,
+				    "PilotoID", Pilotos[PilotoID],
+				    "Piloto", Pilotos[Nome do Piloto]
+				)
+
+	annotation PBI_Id = c3c89d0065db4868aae0614f245d40f6
+

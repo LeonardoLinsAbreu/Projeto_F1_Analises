@@ -1,0 +1,188 @@
+// CRIE UMA MEDIDA POR VEZ EM MODELAGEM > NOVA MEDIDA.
+// Importe Cores_Equipes.csv como tabela Cores_Equipes, sem relacionamentos.
+// As medidas 1 a 4 atendem à configuração atual com séries A e B.
+// As medidas 5 e 6 permitem usar nomes reais na legenda de gráficos.
+
+// 1 — Equipe anual de referência do piloto no contexto de Pilotos.
+// Prioridade: mais GPs com registro; depois participação mais recente.
+// Empate persistente retorna BLANK, sem escolher um ID arbitrariamente.
+ConstrutorID de Referência =
+VAR PilotoAtual = SELECTEDVALUE(Pilotos[PilotoID])
+VAR AnoAtual = SELECTEDVALUE(Temporadas[Ano])
+VAR Estatisticas =
+    CALCULATETABLE(
+        ADDCOLUMNS(
+            VALUES(Resultados[ConstrutorID]),
+            "__GPs", CALCULATE(DISTINCTCOUNT(Resultados[CorridaID])),
+            "__UltimaData",
+                CALCULATE(
+                    MAXX(
+                        Resultados,
+                        RELATED(Corridas[Data da Corrida])
+                    )
+                )
+        ),
+        REMOVEFILTERS(Resultados),
+        Resultados[PilotoID] = PilotoAtual,
+        Corridas[Ano da Corrida] = AnoAtual
+    )
+VAR Referencia =
+    TOPN(1, Estatisticas, [__GPs], DESC, [__UltimaData], DESC)
+RETURN
+    IF(
+        NOT ISBLANK(PilotoAtual)
+            && NOT ISBLANK(AnoAtual)
+            && COUNTROWS(Referencia) = 1,
+        MAXX(Referencia, Resultados[ConstrutorID])
+    )
+
+// 2 — Medida genérica para gráficos cuja legenda é Pilotos[Nome do Piloto].
+Cor da Equipe de Referência =
+VAR IdEquipe = [ConstrutorID de Referência]
+RETURN
+    IF(
+        ISBLANK(IdEquipe),
+        "#94A3B8",
+        COALESCE(
+            LOOKUPVALUE(
+                Cores_Equipes[CorHEX],
+                Cores_Equipes[ConstrutorID], IdEquipe
+            ),
+            "#94A3B8"
+        )
+    )
+
+// 3 — Cor para os visuais/séries vinculados ao seletor A.
+Cor do Piloto A =
+IF(
+    HASONEVALUE(Seletor_Piloto_A[PilotoID])
+        && HASONEVALUE(Temporadas[Ano]),
+    CALCULATE(
+        [Cor da Equipe de Referência],
+        REMOVEFILTERS(Pilotos),
+        TREATAS(
+            VALUES(Seletor_Piloto_A[PilotoID]),
+            Pilotos[PilotoID]
+        )
+    ),
+    "#94A3B8"
+)
+
+// 4 — Cor para os visuais/séries vinculados ao seletor B.
+Cor do Piloto B =
+IF(
+    HASONEVALUE(Seletor_Piloto_B[PilotoID])
+        && HASONEVALUE(Temporadas[Ano]),
+    CALCULATE(
+        [Cor da Equipe de Referência],
+        REMOVEFILTERS(Pilotos),
+        TREATAS(
+            VALUES(Seletor_Piloto_B[PilotoID]),
+            Pilotos[PilotoID]
+        )
+    ),
+    "#94A3B8"
+)
+
+// 5 — Filtro de visual para a variante com Pilotos[Nome do Piloto] na legenda.
+// Filtre este valor como igual a 1, apenas nos gráficos do duelo.
+Mostrar Piloto do Duelo =
+VAR PilotoAtual = SELECTEDVALUE(Pilotos[PilotoID])
+VAR PilotoA = SELECTEDVALUE(Seletor_Piloto_A[PilotoID])
+VAR PilotoB = SELECTEDVALUE(Seletor_Piloto_B[PilotoID])
+RETURN
+    IF(
+        HASONEVALUE(Temporadas[Ano])
+            && NOT ISBLANK(PilotoAtual)
+            && NOT ISBLANK(PilotoA)
+            && NOT ISBLANK(PilotoB)
+            && (PilotoAtual = PilotoA || PilotoAtual = PilotoB),
+        1,
+        0
+    )
+
+// 6 — Barras com uma medida e os nomes reais dos pilotos na legenda.
+// Reutiliza as medidas de vitórias/pódios já criadas no projeto.
+Indicador do Duelo por Piloto =
+VAR PilotoAtual = SELECTEDVALUE(Pilotos[PilotoID])
+VAR PilotoA = SELECTEDVALUE(Seletor_Piloto_A[PilotoID])
+VAR PilotoB = SELECTEDVALUE(Seletor_Piloto_B[PilotoID])
+RETURN
+    IF(
+        NOT ISBLANK(PilotoAtual)
+            && NOT ISBLANK(PilotoA)
+            && NOT ISBLANK(PilotoB)
+            && HASONEVALUE(Temporadas[Ano]),
+        SWITCH(
+            TRUE(),
+            PilotoAtual = PilotoA, [Indicador do Piloto A],
+            PilotoAtual = PilotoB, [Indicador do Piloto B]
+        )
+    )
+
+// 7 — Tooltip: torna explícita a referência anual e outras equipes do ano.
+Equipes e Referência no Ano =
+VAR PilotoAtual = SELECTEDVALUE(Pilotos[PilotoID])
+VAR AnoAtual = SELECTEDVALUE(Temporadas[Ano])
+VAR IdReferencia = [ConstrutorID de Referência]
+VAR NomeReferencia =
+    LOOKUPVALUE(
+        Cores_Equipes[Equipe],
+        Cores_Equipes[ConstrutorID], IdReferencia
+    )
+VAR Equipes =
+    CALCULATETABLE(
+        VALUES(Resultados[ConstrutorID]),
+        REMOVEFILTERS(Resultados),
+        Resultados[PilotoID] = PilotoAtual,
+        Corridas[Ano da Corrida] = AnoAtual
+    )
+VAR ListaEquipes =
+    CONCATENATEX(
+        Equipes,
+        LOOKUPVALUE(
+            Cores_Equipes[Equipe],
+            Cores_Equipes[ConstrutorID], Resultados[ConstrutorID]
+        ),
+        " / ",
+        Resultados[ConstrutorID], ASC
+    )
+RETURN
+    IF(
+        NOT ISBLANK(PilotoAtual) && NOT ISBLANK(AnoAtual),
+        IF(
+            COUNTROWS(Equipes) = 0,
+            "Sem resultados para o piloto no ano selecionado",
+            "Equipe de referência: "
+                & COALESCE(NomeReferencia, "revisar associação")
+                & " | Equipes registradas: " & ListaEquipes
+        )
+    )
+
+// 8 — Tooltip para configuração por duas medidas A/B.
+Equipes no Ano A =
+IF(
+    HASONEVALUE(Seletor_Piloto_A[PilotoID]),
+    CALCULATE(
+        [Equipes e Referência no Ano],
+        REMOVEFILTERS(Pilotos),
+        TREATAS(
+            VALUES(Seletor_Piloto_A[PilotoID]),
+            Pilotos[PilotoID]
+        )
+    )
+)
+
+// 9 — Tooltip para configuração por duas medidas A/B.
+Equipes no Ano B =
+IF(
+    HASONEVALUE(Seletor_Piloto_B[PilotoID]),
+    CALCULATE(
+        [Equipes e Referência no Ano],
+        REMOVEFILTERS(Pilotos),
+        TREATAS(
+            VALUES(Seletor_Piloto_B[PilotoID]),
+            Pilotos[PilotoID]
+        )
+    )
+)
