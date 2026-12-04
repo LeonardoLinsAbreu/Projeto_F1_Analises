@@ -1,4 +1,4 @@
-# Projeto F1 — Análise de dados com Power BI
+# Projeto F1 — Análise de Dados com Power BI
 
 Desenvolvi este projeto de portfólio para explorar o histórico da Fórmula 1 da **temporada** até a **volta individual**, passando pelo resultado de cada corrida. No dashboard, consigo acompanhar a disputa pelo campeonato, comparar dois pilotos etapa por etapa e investigar o ritmo de cada um dentro de um GP.
 
